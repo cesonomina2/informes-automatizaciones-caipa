@@ -18,7 +18,7 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        /* --- VISTA DE NAVEGADOR (SIMULADOR PDF) --- */
+        /* --- VISTA DE NAVEGADOR --- */
         body {
             font-family: 'Roboto', sans-serif;
             background-color: var(--bg-body);
@@ -109,27 +109,22 @@
         .kpi-value-top { font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--color-gris-texto); }
         .kpi-sub-top { font-size: 0.85rem; color: #059669; font-weight: 600; margin-top: 5px; }
 
-        .section-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.2rem;
-            color: var(--color-azul-logo);
-            margin-bottom: 15px;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 5px;
-            margin-top: 30px;
-        }
+        .section-title { font-family: 'Outfit', sans-serif; font-size: 1.2rem; color: var(--color-azul-logo); margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; margin-top: 30px; }
 
         /* --- TABLA --- */
-        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0; margin-bottom: 25px; table-layout: fixed; }
-        th { background-color: var(--color-azul-logo); color: white; font-family: 'Outfit', sans-serif; font-weight: 600; padding: 8px 10px; text-align: left; font-size: 0.8rem; }
-        td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; font-size: 0.8rem; color: #334155; word-wrap: break-word; }
+        .table-responsive { width: 100%; overflow-x: auto; margin-bottom: 25px; border-radius: 8px; border: 1px solid #e2e8f0; }
+        table { width: 100%; border-collapse: collapse; background: white; table-layout: auto; min-width: 600px; }
+        th { background-color: var(--color-azul-logo); color: white; font-family: 'Outfit', sans-serif; font-weight: 600; padding: 10px; text-align: left; font-size: 0.85rem; white-space: nowrap; }
+        td { padding: 10px; border-bottom: 1px solid #e2e8f0; font-size: 0.85rem; color: #334155; }
         tr:last-child td { border-bottom: none; }
         tr.total-row td { background-color: #f1f5f9; font-weight: bold; font-family: 'Outfit', sans-serif; color: var(--color-azul-logo); border-top: 2px solid var(--color-azul-logo); }
 
-        /* --- TARJETAS CAMPAÑAS DINÁMICAS --- */
-        .campaign-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; } /* Ajustado a 2 columnas para que quepa bien el texto */
+        .link-informe { color: var(--color-azul-logo); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; transition: color 0.2s; }
+        .link-informe:hover { color: #006090; text-decoration: underline; }
+
+        /* --- TARJETAS CAMPAÑAS --- */
+        .campaign-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; } 
         .campaign-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; }
-        
         .campaign-title { font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--color-azul-logo); font-size: 1rem; margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;}
         .vol-badge { font-size: 0.75rem; background: #e2e8f0; padding: 3px 8px; border-radius: 12px; color:#334155; font-weight: 600; }
 
@@ -139,10 +134,8 @@
         .data-value { font-weight: 700; color: #334155; }
         .data-value.green { color: #16A34A; }
 
-        /* Estilos de barra de progreso integrados */
         .mini-progress-bg { height: 8px; width: 100%; background-color: #ef4444; border-radius: 4px; overflow: hidden; margin-top: 5px; display: flex; }
         .mini-progress-ok { background-color: #16A34A; height: 100%; }
-        
         .strategy-mini { font-size: 0.75rem; color: #1e3a8a; background-color: #F0F9FF; border-left: 3px solid #3B82F6; padding: 8px; margin-top: 15px; border-radius: 4px; line-height: 1.4; font-weight: 500;}
 
         /* --- ESCENARIOS --- */
@@ -159,8 +152,26 @@
         .summary-block { display: flex; flex-direction: column; gap: 5px; }
         .summary-label { font-size: 0.85rem; font-weight: 700; color: #15803d; text-transform: uppercase; }
         .summary-value { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 700; color: #14532d; }
+        .summary-separator { width: 2px; background-color: #86EFAC; height: 50px; }
 
         .footer-note { text-align: center; font-size: 0.7rem; color: #94A3B8; margin-top: 30px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
+
+        /* ==========================================
+           RESPONSIVIDAD (MÓVILES Y PANTALLAS PEQUEÑAS)
+           ========================================== */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .page-wrapper { padding: 15px; border-radius: 8px; }
+            
+            header { flex-direction: column; text-align: center; gap: 10px; }
+            .header-title { font-size: 1.1rem; }
+            
+            .kpi-grid-top { grid-template-columns: 1fr; gap: 10px; }
+            .campaign-grid { grid-template-columns: 1fr; gap: 10px; }
+            
+            .summary-grid { flex-direction: column; gap: 15px; }
+            .summary-separator { width: 100%; height: 2px; margin: 10px 0; }
+        }
     </style>
 </head>
 <body>
@@ -207,28 +218,30 @@
 
     <h2 class="section-title">Resumen Directivo por Campaña</h2>
     <div class="avoid-break">
-        <table>
-            <thead>
-                <tr>
-                    <th>Campaña Ejecutada</th>
-                    <th style="width: 12%;">Volumen</th>
-                    <th style="width: 15%;">Costo Factura</th>
-                    <th style="width: 22%;">Costo Est. Humano</th>
-                    <th style="width: 22%;">Ahorro Generado</th>
-                </tr>
-            </thead>
-            <!-- El tbody se llenará dinámicamente con JavaScript -->
-            <tbody id="tabla-body">
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campaña (Ver Drive)</th>
+                        <th>Volumen</th>
+                        <th>Costo Factura</th>
+                        <th>Costo Est. Humano</th>
+                        <th>Ahorro Generado</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-body">
+                    <!-- Se llena con JS -->
+                </tbody>
+            </table>
+        </div>
     </div>
 
     <div class="page-break"></div>
 
     <h2 class="section-title">Desglose de Impacto y Tiempos Operativos</h2>
     
-    <!-- El contenedor de tarjetas se llenará dinámicamente con JavaScript -->
     <div class="campaign-grid avoid-break" id="cards-container">
+        <!-- Se llena con JS -->
     </div>
 
     <div class="capacity-container avoid-break">
@@ -257,7 +270,7 @@
                 <span class="summary-label">Dinero Total Ahorrado</span>
                 <span class="summary-value" id="sum-net-savings">$0 COP</span>
             </div>
-            <div style="width: 2px; background-color: #86EFAC; height: 50px;"></div>
+            <div class="summary-separator"></div>
             <div class="summary-block">
                 <span class="summary-label">Tiempo Total Ahorrado</span>
                 <span class="summary-value" id="sum-time-saved">0 Horas</span>
@@ -274,8 +287,8 @@
 <script>
     // ==========================================
     // 💡 ZONA DE DATOS (BASE DE DATOS EN JS)
-    // Para agregar una nueva campaña en el futuro, solo copia un bloque de estos
-    // pégalo al final, cámbiale el id, y llena sus datos. ¡El sistema hace el resto!
+    // Para agregar una nueva campaña, agrégala aquí y asegúrate 
+    // de llenar el campo "link" con la URL de Google Drive.
     // ==========================================
     const campaigns = [
         { 
@@ -287,7 +300,8 @@
             exitosos: 5768,
             fallidos: 1300,
             pctOk: 81.6,
-            estrategia: "Proceso automatizado con una velocidad de 12.5 segundos por mensaje."
+            estrategia: "Proceso automatizado con una velocidad de 12.5 segundos por mensaje.",
+            link: "https://docs.google.com/spreadsheets/d/1PT5APulMe5J7AYAgZN03eLtxUigbETPJEdyWXtUENZQ/edit?usp=sharing"
         },
         { 
             id: 2, 
@@ -298,7 +312,8 @@
             exitosos: 4242,
             fallidos: 475,
             pctOk: 89.9,
-            estrategia: "Envío combinado (WA + Email) con reiteración estratégica sobre la misma base para asegurar respuestas."
+            estrategia: "Envío combinado (WA + Email) con reiteración estratégica para asegurar respuestas.",
+            link: "https://docs.google.com/spreadsheets/d/1Y27wtBqjNqNm63cTKZMcwoOO5nhCt2h_s8C6SMTu5l0/edit?usp=sharing"
         },
         { 
             id: 3, 
@@ -309,7 +324,8 @@
             exitosos: 9428,
             fallidos: 430,
             pctOk: 95.6,
-            estrategia: "Ciclo completo: invitaciones segmentadas, envío de direcciones, encuesta de satisfacción y mensaje a asistentes."
+            estrategia: "Ciclo completo: invitaciones segmentadas, direcciones, encuesta y asistentes.",
+            link: "https://docs.google.com/spreadsheets/d/1g2YanehMtyY7UECTa-p3980yiVa1LlvRsDiscwfVU3o"
         },
         { 
             id: 4, 
@@ -320,7 +336,8 @@
             exitosos: 1021,
             fallidos: 111,
             pctOk: 90.2,
-            estrategia: "Mantenimiento de base de datos con dos sesiones para verificar actividad de líneas y respuestas."
+            estrategia: "Mantenimiento de base de datos para verificar actividad de líneas y respuestas.",
+            link: "https://docs.google.com/spreadsheets/d/1bqKyb7_ZLq1jir8IRGmtJsUgV_B8m9bCyLxQIgUq8ro/edit?usp=sharing"
         },
         { 
             id: 5, 
@@ -331,7 +348,8 @@
             exitosos: 10171,
             fallidos: 933,
             pctOk: 91.6,
-            estrategia: "Envío de felicitación y conmemoración a toda la base de datos de manera simultánea en tiempo récord."
+            estrategia: "Envío de felicitación a toda la base de datos de manera simultánea en tiempo récord.",
+            link: "https://docs.google.com/spreadsheets/d/13jqKo5kbsZZEPEcu79b6F_KeTRs7mf_M2ZgYaGfFL9M/"
         },
         { 
             id: 6, 
@@ -342,7 +360,8 @@
             exitosos: 18195,
             fallidos: 1000,
             pctOk: 94.8,
-            estrategia: "Ejecución masiva dividida en dos fases para garantizar la entrega de notificaciones de dotación."
+            estrategia: "Ejecución masiva dividida en dos fases para la entrega de notificaciones.",
+            link: "https://docs.google.com/spreadsheets/d/1qiOKM82d6gZwDDZUQyleF6TRrIKRGo4B4IKuKd0alxk/edit?gid=0#gid=0"
         },
         { 
             id: 7, 
@@ -353,7 +372,8 @@
             exitosos: 4529,
             fallidos: 501,
             pctOk: 90.0,
-            estrategia: "Campaña masiva de reclutamiento para el programa Semilleros contactando candidatos en apenas 30 minutos."
+            estrategia: "Campaña masiva de reclutamiento contactando candidatos en apenas 30 minutos.",
+            link: "https://docs.google.com/spreadsheets/d/1zZTDp49OkibMIIWUyibdZqLoGfU49EjNy2WoXnEZ3AA/edit?gid=0#gid=0"
         },
         { 
             id: 8, 
@@ -364,7 +384,8 @@
             exitosos: 8627,
             fallidos: 539,
             pctOk: 94.2,
-            estrategia: "Campaña de bienestar orientada a conmemorar el Día del Niño con entrega estandarizada y masiva."
+            estrategia: "Campaña de bienestar orientada a conmemorar el Día del Niño masivamente.",
+            link: "https://docs.google.com/spreadsheets/d/1ZAIinsaWunpKp5WqisPgFHo7BChLjYhIMyxG_uXvzCI/edit?usp=sharing"
         },
         { 
             id: 9, 
@@ -375,7 +396,8 @@
             exitosos: 9797,
             fallidos: 1950,
             pctOk: 83.4,
-            estrategia: "Comunicación masiva dirigida al personal en proceso de retiro o inactivo, garantizando trazabilidad total."
+            estrategia: "Comunicación masiva dirigida al personal en proceso de retiro o inactivo.",
+            link: "https://docs.google.com/spreadsheets/d/1H9yp4Za8OlsZJr4z6_cGcwhK4GCy7xXjSNua8aV5TVY/edit?usp=sharing"
         },
         { 
             id: 10, 
@@ -386,9 +408,10 @@
             exitosos: 12447,
             fallidos: 941,
             pctOk: 93.0,
-            estrategia: "Envío masivo unificado al personal con notificaciones y novedades del área de Bienestar."
+            estrategia: "Envío masivo unificado al personal con notificaciones del área de Bienestar.",
+            link: "https://docs.google.com/spreadsheets/d/1fOrbH1ff-L61GOGzMT2vRdBeGqPOye36nxkktMWpvrQ/edit?gid=0#gid=0"
         },
-        // 👇 AGREGA NUEVAS CAMPAÑAS AQUÍ 👇
+        // 👇 TUS NUEVAS CAMPAÑAS 👇
         { 
             id: 11, 
             name: "Mes del trabajo", 
@@ -398,7 +421,8 @@
             exitosos: 13322,
             fallidos: 1002,
             pctOk: 93.0,
-            estrategia: "Envío masivo unificado al personal por el mes del trabajo."
+            estrategia: "Envío masivo unificado al personal por el mes del trabajo.",
+            link: "#" // <-- REEMPLAZA EL "#" POR EL LINK DE DRIVE
         },
         { 
             id: 12, 
@@ -409,7 +433,8 @@
             exitosos: 13461,
             fallidos: 1331,
             pctOk: 91.0,
-            estrategia: "Envío masivo unificado al personal del dia de la madre."
+            estrategia: "Envío masivo unificado al personal del dia de la madre.",
+            link: "#" // <-- REEMPLAZA EL "#" POR EL LINK DE DRIVE
         },
         { 
             id: 13, 
@@ -420,7 +445,8 @@
             exitosos: 13303,
             fallidos: 1478,
             pctOk: 90.0,
-            estrategia: "Envío masivo unificado al personal nuevo espacio noticasalimpia."
+            estrategia: "Envío masivo unificado al personal nuevo espacio noticasalimpia.",
+            link: "#" // <-- REEMPLAZA EL "#" POR EL LINK DE DRIVE
         },
         { 
             id: 14, 
@@ -431,18 +457,20 @@
             exitosos: 13346,
             fallidos: 1565,
             pctOk: 89.5,
-            estrategia: "Envío masivo unificado al personal nuevo espacio polla casalimpia en sic3."
+            estrategia: "Envío masivo unificado al personal nuevo espacio polla casalimpia en sic3.",
+            link: "#" // <-- REEMPLAZA EL "#" POR EL LINK DE DRIVE
         },
         { 
             id: 15, 
-            name: "Instructivo Polla Casalimpia", 
+            name: "Inst. Polla Casalimpia", 
             vol: 14911, 
             botTime: 1, 
             botCost: 74555,
             exitosos: 13346,
             fallidos: 1565,
             pctOk: 89.5,
-            estrategia: "Envío masivo unificado al personal instructivo nuevo espacio polla casalimpia en sic3."
+            estrategia: "Envío masivo unificado al personal instructivo polla casalimpia en sic3.",
+            link: "#" // <-- REEMPLAZA EL "#" POR EL LINK DE DRIVE
         },
         { 
             id: 16, 
@@ -453,7 +481,8 @@
             exitosos: 13310,
             fallidos: 1157,
             pctOk: 92.0,
-            estrategia: "Envío masivo unificado al personal precauciones en la jornada electoral"
+            estrategia: "Envío masivo unificado al personal precauciones en la jornada electoral.",
+            link: "#" // <-- REEMPLAZA EL "#" POR EL LINK DE DRIVE
         },
         { 
             id: 17, 
@@ -464,18 +493,20 @@
             exitosos: 13310,
             fallidos: 1157,
             pctOk: 92.0,
-            estrategia: "Envío masivo unificado al personal precauciones en la jornada electoral"
+            estrategia: "Envío masivo unificado al personal celebración día del padre.",
+            link: "#" // <-- REEMPLAZA EL "#" POR EL LINK DE DRIVE
         },
         { 
             id: 18, 
-            name: "Disminucion IT 42 horas", 
+            name: "Disminución IT", 
             vol: 13098, 
             botTime: 1.02, 
             botCost: 65490,
             exitosos: 12312,
             fallidos: 786,
             pctOk: 94.0,
-            estrategia: "Envío masivo unificado al personal informacion general disminucion IT"
+            estrategia: "Envío masivo unificado al personal información general disminución IT.",
+            link: "#" // <-- REEMPLAZA EL "#" POR EL LINK DE DRIVE
         },
         { 
             id: 19, 
@@ -486,18 +517,20 @@
             exitosos: 13176,
             fallidos: 1303,
             pctOk: 91.0,
-            estrategia: "Envío masivo unificado al personal informacion general reglamento interno"
+            estrategia: "Envío masivo unificado al personal información general reglamento interno.",
+            link: "#" // <-- REEMPLAZA EL "#" POR EL LINK DE DRIVE
         },
         { 
             id: 20, 
-            name: "Noticasalimpia Jun - Jul", 
+            name: "Noticasalimpia Jun-Jul", 
             vol: 14782, 
             botTime: 1, 
             botCost: 73910,
             exitosos: 13525,
             fallidos: 1256,
             pctOk: 91.5,
-            estrategia: "Envío masivo unificado al personal informacion noticasalimpia ed jun - jul"
+            estrategia: "Envío masivo unificado al personal información noticasalimpia ed jun-jul.",
+            link: "#" // <-- REEMPLAZA EL "#" POR EL LINK DE DRIVE
         },
         { 
             id: 21, 
@@ -508,7 +541,8 @@
             exitosos: 12850,
             fallidos: 967,
             pctOk: 93.0,
-            estrategia: "Envío masivo unificado al personal informacion plant TIGO con casalimpia"
+            estrategia: "Envío masivo unificado al personal información plan TIGO con Casalimpia.",
+            link: "#" // <-- REEMPLAZA EL "#" POR EL LINK DE DRIVE
         },
         { 
             id: 22, 
@@ -519,10 +553,9 @@
             exitosos: 13066,
             fallidos: 908,
             pctOk: 93.5,
-            estrategia: "Envío masivo unificado al personal con informacion para confirmar tallas en dotaciones"
+            estrategia: "Envío masivo unificado con información para confirmar tallas en dotaciones.",
+            link: "#" // <-- REEMPLAZA EL "#" POR EL LINK DE DRIVE
         }
-
-        
     ];
 
     // ==========================================
@@ -537,13 +570,15 @@
     const intFmt = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
     const millionsFormatter = (value) => "$" + (value / 1000000).toFixed(1).replace('.', ',') + " M";
 
-    // Variables Globales Dinámicas
     let TOTAL_BOT_COST = 0;
     let TOTAL_BOT_TIME = 0;
     let TOTAL_VOL = 0;
 
+    // Ícono SVG para el enlace
+    const linkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`;
+
     // ==========================================
-    // FUNCIÓN 1: RENDERIZAR HTML DINÁMICO (Se corre 1 vez al cargar)
+    // FUNCIÓN 1: RENDERIZAR HTML DINÁMICO
     // ==========================================
     function renderDynamicContent() {
         const tablaBody = document.getElementById('tabla-body');
@@ -553,15 +588,18 @@
         let cardsHTML = "";
 
         campaigns.forEach(c => {
-            // Acumular totales base
             TOTAL_BOT_COST += c.botCost;
             TOTAL_BOT_TIME += c.botTime;
             TOTAL_VOL += c.vol;
 
-            // 1. Construir Filas de Tabla
+            // 1. Construir Filas de Tabla (con Link a Drive)
             tablaHTML += `
                 <tr>
-                    <td style="font-weight: 600; color: var(--color-azul-logo);">${c.name}</td>
+                    <td>
+                        <a href="${c.link}" target="_blank" class="link-informe" title="Ver en Google Drive">
+                            ${c.name} ${linkIcon}
+                        </a>
+                    </td>
                     <td>${intFmt.format(c.vol)}</td>
                     <td>${formatter.format(c.botCost)}</td>
                     <td id="tbl-cost-${c.id}">-</td>
@@ -569,21 +607,21 @@
                 </tr>
             `;
 
-            // 2. Construir Tarjetas Mini-Fichas
+            // 2. Construir Tarjetas Mini-Fichas (con Link a Drive)
             cardsHTML += `
                 <div class="campaign-card avoid-break">
                     <div>
                         <div class="campaign-title">
-                            ${c.name}
+                            <a href="${c.link}" target="_blank" class="link-informe" title="Ver en Google Drive" style="font-size: 1rem;">
+                                ${c.name} ${linkIcon}
+                            </a>
                             <span class="vol-badge">${intFmt.format(c.vol)} envíos</span>
                         </div>
                         
-                        <!-- Bloque Tiempos -->
                         <div class="data-row"><span class="data-label">Tiempo Bot:</span> <span class="data-value">${numFmt.format(c.botTime)} h</span></div>
                         <div class="data-row"><span class="data-label">Manual Est.:</span> <span class="data-value" id="grd-man-${c.id}">-</span></div>
                         <div class="data-row"><span class="data-label">Tiempo Ahorrado:</span> <span class="data-value green" id="grd-save-${c.id}">-</span></div>
                         
-                        <!-- Bloque Impacto (Exitos/Fallos) -->
                         <div style="margin-top: 15px; border-top: 1px dashed #cbd5e1; padding-top: 10px;">
                             <div class="data-row">
                                 <span class="data-label">Exitosos:</span> 
@@ -599,7 +637,6 @@
                         </div>
                     </div>
 
-                    <!-- Bloque Estrategia -->
                     <div class="strategy-mini">
                         <strong>Estrategia:</strong> ${c.estrategia}
                     </div>
@@ -607,7 +644,7 @@
             `;
         });
 
-        // Agregar fila de Total a la tabla
+        // Fila Total
         tablaHTML += `
             <tr class="total-row">
                 <td>TOTAL CONSOLIDADO</td>
@@ -618,11 +655,9 @@
             </tr>
         `;
 
-        // Inyectar HTML generado en el DOM
         tablaBody.innerHTML = tablaHTML;
         cardsContainer.innerHTML = cardsHTML;
         
-        // Cargar textos estáticos base
         document.getElementById('kpi-total-vol').innerText = intFmt.format(TOTAL_VOL);
         document.getElementById('kpi-total-camps').innerText = `Suma de ${campaigns.length} campañas`;
         document.getElementById('cap-vol').innerText = intFmt.format(TOTAL_VOL);
@@ -630,17 +665,15 @@
     }
 
     // ==========================================
-    // FUNCIÓN 2: CALCULAR MATEMÁTICAS (Cuando se mueve el slider)
+    // FUNCIÓN 2: CALCULAR MATEMÁTICAS
     // ==========================================
     function updateDashboard(mins) {
-        // Actualizar slider texto
         document.getElementById('minutesDisplay').innerText = mins;
         document.querySelectorAll('.dynamic-min').forEach(el => el.innerText = mins);
 
         let totalCostoHumano = 0;
         let totalHorasHumanas = 0;
 
-        // Recorrer el arreglo para inyectar cálculos en los IDs generados
         campaigns.forEach((c) => {
             const costoHumano = (c.vol * mins) * COSTO_MINUTO;
             const ahorroDinero = costoHumano - c.botCost;
@@ -648,46 +681,36 @@
             const horasHumanas = (c.vol * mins) / 60;
             const ahorroTiempo = horasHumanas - c.botTime;
 
-            // Actualizar Tabla
             document.getElementById(`tbl-cost-${c.id}`).innerText = formatter.format(costoHumano);
             
             const tdSave = document.getElementById(`tbl-save-${c.id}`);
             tdSave.innerText = formatter.format(ahorroDinero);
             tdSave.style.color = ahorroDinero < 0 ? "#ef4444" : "#16A34A";
 
-            // Actualizar Tarjetas (Tiempos)
             document.getElementById(`grd-man-${c.id}`).innerText = numFmt.format(horasHumanas) + " h";
             document.getElementById(`grd-save-${c.id}`).innerText = numFmt.format(ahorroTiempo) + " h";
 
-            // Sumatorias Maestras
             totalCostoHumano += costoHumano;
             totalHorasHumanas += horasHumanas;
         });
 
-        // ----------------------------------------
-        // Actualizar Totales Maestros en la UI
-        // ----------------------------------------
         const totalAhorroDinero = totalCostoHumano - TOTAL_BOT_COST;
         const totalAhorroTiempo = totalHorasHumanas - TOTAL_BOT_TIME;
 
-        // KPI Top
         document.getElementById('kpi-total-cost').innerText = millionsFormatter(totalAhorroDinero);
         document.getElementById('kpi-total-cost-exact').innerText = formatter.format(totalAhorroDinero) + " COP exactos";
         document.getElementById('kpi-time-saved').innerText = intFmt.format(Math.round(totalAhorroTiempo)) + "h";
         document.getElementById('kpi-time-saved-sub').innerText = `${intFmt.format(Math.round(totalHorasHumanas))}h Humanas - ${Math.round(TOTAL_BOT_TIME)}h Bot`;
 
-        // Totales Tabla
         document.getElementById('tbl-cost-total').innerText = formatter.format(totalCostoHumano);
         document.getElementById('tbl-save-total').innerText = formatter.format(totalAhorroDinero);
 
-        // Capacidad Inviable
         document.getElementById('cap-hours').innerText = intFmt.format(Math.round(totalHorasHumanas));
         const months = (totalHorasHumanas / HORAS_MES).toFixed(1);
         document.getElementById('cap-months').innerText = months.replace('.', ',');
         const people = Math.round(totalHorasHumanas / TOTAL_BOT_TIME);
         document.getElementById('cap-people').innerText = intFmt.format(people);
 
-        // Resumen Final Fondo
         document.getElementById('sum-net-savings').innerText = formatter.format(totalAhorroDinero) + " COP";
         document.getElementById('sum-time-saved').innerText = intFmt.format(Math.round(totalAhorroTiempo)) + " Horas";
     }
@@ -696,8 +719,8 @@
     // INICIALIZADOR
     // ==========================================
     window.onload = function() {
-        renderDynamicContent(); // Construye el HTML dinámico
-        updateDashboard(document.getElementById('timeSlider').value); // Calcula por primera vez
+        renderDynamicContent();
+        updateDashboard(document.getElementById('timeSlider').value);
     };
 </script>
 

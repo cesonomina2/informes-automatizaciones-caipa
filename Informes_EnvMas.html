@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Consolidado Automatizaciones | Casalimpia</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Roboto:wght@400;500;700&display=swap');
+
+        :root {
+            --color-azul-logo: #0085CA; 
+            --color-verde-logo: #8DC63F;
+            --color-gris-texto: #334155;
+            --bg-body: #94A3B8; 
+            --sombra-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* --- VISTA DE NAVEGADOR (SIMULADOR PDF) --- */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--color-gris-texto);
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .page-wrapper {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 8.5in; 
+            padding: 1in; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+
+        /* --- CONFIGURACIÓN PDF REAL --- */
+        @page { size: letter; margin: 1in; }
+        @media print {
+            body { background-color: #ffffff; padding: 0; display: block; }
+            .page-wrapper { max-width: 100%; width: 100%; padding: 0; box-shadow: none; border-radius: 0; }
+            .control-panel { display: none !important; }
+        }
+
+        .page-break { page-break-before: always; }
+        .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+        /* --- HEADER --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--color-azul-logo);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .header-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: var(--color-azul-logo);
+            font-size: 1.4rem;
+            text-transform: uppercase;
+        }
+
+        /* --- CONTROL SLIDER --- */
+        .control-panel {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--sombra-card);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .slider-container { width: 100%; max-width: 500px; margin-top: 10px; }
+        .slider-label { font-family: 'Outfit', sans-serif; font-size: 1.1rem; color: var(--color-azul-logo); font-weight: 700; margin-bottom: 5px; }
+        .slider-value { font-size: 1.5rem; color: var(--color-verde-logo); font-weight: bold; }
+        input[type=range] { width: 100%; cursor: pointer; margin: 10px 0; }
+
+        /* --- NOTA METODOLÓGICA --- */
+        .metodologia-box {
+            background-color: #EFF6FF;
+            border-left: 4px solid #3B82F6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #1E3A8A;
+        }
+
+        /* --- KPI PRINCIPALES --- */
+        .kpi-grid-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 25px; }
+        .kpi-card-top { background: #f8fafc; padding: 20px; border-radius: 10px; border: 1px solid #e2e8f0; text-align: center; }
+        .kpi-card-top.highlight-green { border-bottom: 4px solid var(--color-verde-logo); }
+        .kpi-card-top.highlight-blue { border-bottom: 4px solid var(--color-azul-logo); }
+
+        .kpi-label-top { font-size: 0.85rem; text-transform: uppercase; color: #64748B; font-weight: 700; margin-bottom: 10px; }
+        .kpi-value-top { font-family: 'Outfit', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--color-gris-texto); }
+        .kpi-sub-top { font-size: 0.85rem; color: #059669; font-weight: 600; margin-top: 5px; }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            color: var(--color-azul-logo);
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+
+        /* --- TABLA --- */
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0; margin-bottom: 25px; table-layout: fixed; }
+        th { background-color: var(--color-azul-logo); color: white; font-family: 'Outfit', sans-serif; font-weight: 600; padding: 8px 10px; text-align: left; font-size: 0.8rem; }
+        td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; font-size: 0.8rem; color: #334155; word-wrap: break-word; }
+        tr:last-child td { border-bottom: none; }
+        tr.total-row td { background-color: #f1f5f9; font-weight: bold; font-family: 'Outfit', sans-serif; color: var(--color-azul-logo); border-top: 2px solid var(--color-azul-logo); }
+
+        /* --- TARJETAS CAMPAÑAS DINÁMICAS --- */
+        .campaign-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; } /* Ajustado a 2 columnas para que quepa bien el texto */
+        .campaign-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; }
+        
+        .campaign-title { font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--color-azul-logo); font-size: 1rem; margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 5px;}
+        .vol-badge { font-size: 0.75rem; background: #e2e8f0; padding: 3px 8px; border-radius: 12px; color:#334155; font-weight: 600; }
+
+        .data-row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.8rem; border-bottom: 1px dashed #e2e8f0; padding-bottom: 3px; }
+        .data-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .data-label { color: #64748B; font-weight: 500; }
+        .data-value { font-weight: 700; color: #334155; }
+        .data-value.green { color: #16A34A; }
+
+        /* Estilos de barra de progreso integrados */
+        .mini-progress-bg { height: 8px; width: 100%; background-color: #ef4444; border-radius: 4px; overflow: hidden; margin-top: 5px; display: flex; }
+        .mini-progress-ok { background-color: #16A34A; height: 100%; }
+        
+        .strategy-mini { font-size: 0.75rem; color: #1e3a8a; background-color: #F0F9FF; border-left: 3px solid #3B82F6; padding: 8px; margin-top: 15px; border-radius: 4px; line-height: 1.4; font-weight: 500;}
+
+        /* --- ESCENARIOS --- */
+        .capacity-container { background: #FFF7ED; border: 1px solid #FFEDD5; border-radius: 10px; padding: 20px; margin-top: 20px; }
+        .capacity-header { font-family: 'Outfit', sans-serif; color: #C2410C; font-size: 1.1rem; font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .capacity-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 15px; background: white; padding: 15px; border-radius: 8px; border-left: 4px solid #F97316; }
+        .capacity-item:last-child { margin-bottom: 0; }
+        .capacity-text { font-size: 0.9rem; color: #431407; line-height: 1.5; }
+        
+        /* --- RESUMEN FINAL --- */
+        .final-summary { background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%); border: 1px solid #86EFAC; border-radius: 10px; padding: 20px; margin-top: 25px; text-align: center; }
+        .final-summary-title { font-family: 'Outfit', sans-serif; color: #166534; font-size: 1.2rem; font-weight: 700; margin-bottom: 15px; text-transform: uppercase; }
+        .summary-grid { display: flex; justify-content: space-around; align-items: center; }
+        .summary-block { display: flex; flex-direction: column; gap: 5px; }
+        .summary-label { font-size: 0.85rem; font-weight: 700; color: #15803d; text-transform: uppercase; }
+        .summary-value { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 700; color: #14532d; }
+
+        .footer-note { text-align: center; font-size: 0.7rem; color: #94A3B8; margin-top: 30px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <header>
+        <div class="header-title">Reporte Maestro Consolidado de Envíos Masivos</div>
+        <img src="https://empresas.casalimpia.com/wp-content/uploads/2024/08/logo-casa-limpia.png" alt="Logo Casalimpia" style="height: 35px;">
+    </header>
+
+    <div class="control-panel avoid-break">
+        <div class="slider-label">Simulador Global de Tiempos Manuales</div>
+        <p style="font-size: 0.9rem; color: #64748B;">¿Cuánto tarda una persona en gestionar 1 registro manualmente?</p>
+        
+        <div class="slider-container">
+            <input type="range" id="timeSlider" min="1" max="10" value="6" step="0.5" oninput="updateDashboard(this.value)">
+            <div class="slider-value"><span id="minutesDisplay">6</span> minutos</div>
+        </div>
+    </div>
+
+    <div class="metodologia-box avoid-break">
+        <strong>📌 NOTA METODOLÓGICA:</strong><br>
+        Para el cálculo financiero y operativo de este informe consolidado, se ha establecido un <strong>tiempo promedio simulado de <span class="dynamic-min">6</span> minutos</strong> por gestión manual, con un costo calculado sobre una base de $2.863.086 COP (Costo Real Empresa / 220h mes).
+    </div>
+
+    <div class="kpi-grid-top avoid-break">
+        <div class="kpi-card-top highlight-blue">
+            <div class="kpi-label-top">Total de Gestiones (Envíos)</div>
+            <div class="kpi-value-top" id="kpi-total-vol">0</div>
+            <div class="kpi-sub-top" style="color: #64748B;" id="kpi-total-camps">Suma de campañas</div>
+        </div>
+        <div class="kpi-card-top highlight-green">
+            <div class="kpi-label-top">Ahorro Neto Generado (Dinero)</div>
+            <div class="kpi-value-top" id="kpi-total-cost">$0 M</div>
+            <div class="kpi-sub-top" id="kpi-total-cost-exact">$0 COP exactos</div>
+        </div>
+        <div class="kpi-card-top highlight-green">
+            <div class="kpi-label-top">Tiempo Total Liberado</div>
+            <div class="kpi-value-top" id="kpi-time-saved">0h</div>
+            <div class="kpi-sub-top" id="kpi-time-saved-sub">0h Humanas - 0h Bot</div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Resumen Directivo por Campaña</h2>
+    <div class="avoid-break">
+        <table>
+            <thead>
+                <tr>
+                    <th>Campaña Ejecutada</th>
+                    <th style="width: 12%;">Volumen</th>
+                    <th style="width: 15%;">Costo Factura</th>
+                    <th style="width: 22%;">Costo Est. Humano</th>
+                    <th style="width: 22%;">Ahorro Generado</th>
+                </tr>
+            </thead>
+            <!-- El tbody se llenará dinámicamente con JavaScript -->
+            <tbody id="tabla-body">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2 class="section-title">Desglose de Impacto y Tiempos Operativos</h2>
+    
+    <!-- El contenedor de tarjetas se llenará dinámicamente con JavaScript -->
+    <div class="campaign-grid avoid-break" id="cards-container">
+    </div>
+
+    <div class="capacity-container avoid-break">
+        <div class="capacity-header">
+            <span>⚠️ Interpretación de Capacidad Operativa (Escenarios Inviables)</span>
+        </div>
+        <p style="color: #9A3412; margin-bottom: 15px; font-size: 0.85rem;">
+            Para lograr manualmente el volumen total procesado (<span id="cap-vol">0</span> transacciones), invirtiendo el promedio de <span class="dynamic-min">6</span> minutos por gestión, la empresa habría requerido <strong id="cap-hours">0</strong><strong> horas hombre</strong>.
+        </p>
+        <div class="capacity-item">
+            <div class="capacity-text">
+                👤 <strong>Escenario Individual:</strong> Asignar a una (1) sola persona a realizar estas llamadas y mensajes le habría tomado <strong id="cap-months">0</strong><strong> meses</strong> de trabajo continuo (base de 220 horas laborales por mes), sin realizar ninguna otra labor.
+            </div>
+        </div>
+        <div class="capacity-item">
+            <div class="capacity-text">
+                👥 <strong>Escenario de Equipo (Empate de Tiempo):</strong> Para poder igualar la velocidad total en la que el sistema procesó las bases de datos (apenas <span id="cap-bot-hours">0</span> horas en total), la empresa habría tenido que contratar un equipo temporal masivo de <strong id="cap-people">0</strong><strong> personas</strong> trabajando simultáneamente.
+            </div>
+        </div>
+    </div>
+
+    <div class="final-summary avoid-break">
+        <div class="final-summary-title">Balance Final de Ahorro y Eficiencia</div>
+        <div class="summary-grid">
+            <div class="summary-block">
+                <span class="summary-label">Dinero Total Ahorrado</span>
+                <span class="summary-value" id="sum-net-savings">$0 COP</span>
+            </div>
+            <div style="width: 2px; background-color: #86EFAC; height: 50px;"></div>
+            <div class="summary-block">
+                <span class="summary-label">Tiempo Total Ahorrado</span>
+                <span class="summary-value" id="sum-time-saved">0 Horas</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note avoid-break">
+        Documento generado automáticamente y renderizado dinámicamente. | SaberBot Casalimpia | 2026
+    </div>
+
+</div>
+
+<script>
+    // ==========================================
+    // 💡 ZONA DE DATOS (BASE DE DATOS EN JS)
+    // Para agregar una nueva campaña en el futuro, solo copia un bloque de estos
+    // pégalo al final, cámbiale el id, y llena sus datos. ¡El sistema hace el resto!
+    // ==========================================
+    const campaigns = [
+        { 
+            id: 1, 
+            name: "Contratación", 
+            vol: 7068, 
+            botTime: 24.433, 
+            botCost: 55000,
+            exitosos: 5768,
+            fallidos: 1300,
+            pctOk: 81.6,
+            estrategia: "Proceso automatizado con una velocidad de 12.5 segundos por mensaje."
+        },
+        { 
+            id: 2, 
+            name: "Conf. Empleo", 
+            vol: 6303, 
+            botTime: 20.5, 
+            botCost: 21000,
+            exitosos: 4242,
+            fallidos: 475,
+            pctOk: 89.9,
+            estrategia: "Envío combinado (WA + Email) con reiteración estratégica sobre la misma base para asegurar respuestas."
+        },
+        { 
+            id: 3, 
+            name: "Fiesta Gratitud", 
+            vol: 9858, 
+            botTime: 20.93, 
+            botCost: 56000,
+            exitosos: 9428,
+            fallidos: 430,
+            pctOk: 95.6,
+            estrategia: "Ciclo completo: invitaciones segmentadas, envío de direcciones, encuesta de satisfacción y mensaje a asistentes."
+        },
+        { 
+            id: 4, 
+            name: "Verif. Líneas", 
+            vol: 1446, 
+            botTime: 2.38, 
+            botCost: 5000,
+            exitosos: 1021,
+            fallidos: 111,
+            pctOk: 90.2,
+            estrategia: "Mantenimiento de base de datos con dos sesiones para verificar actividad de líneas y respuestas."
+        },
+        { 
+            id: 5, 
+            name: "Día de la Mujer", 
+            vol: 11104, 
+            botTime: 0.533, 
+            botCost: 40000,
+            exitosos: 10171,
+            fallidos: 933,
+            pctOk: 91.6,
+            estrategia: "Envío de felicitación y conmemoración a toda la base de datos de manera simultánea en tiempo récord."
+        },
+        { 
+            id: 6, 
+            name: "Dotaciones", 
+            vol: 19195, 
+            botTime: 2.416, 
+            botCost: 65000,
+            exitosos: 18195,
+            fallidos: 1000,
+            pctOk: 94.8,
+            estrategia: "Ejecución masiva dividida en dos fases para garantizar la entrega de notificaciones de dotación."
+        },
+        { 
+            id: 7, 
+            name: "Semilleros", 
+            vol: 5030, 
+            botTime: 0.5, 
+            botCost: 25000,
+            exitosos: 4529,
+            fallidos: 501,
+            pctOk: 90.0,
+            estrategia: "Campaña masiva de reclutamiento para el programa Semilleros contactando candidatos en apenas 30 minutos."
+        },
+        { 
+            id: 8, 
+            name: "Día del Niño", 
+            vol: 9156, 
+            botTime: 1.033, 
+            botCost: 35000,
+            exitosos: 8627,
+            fallidos: 539,
+            pctOk: 94.2,
+            estrategia: "Campaña de bienestar orientada a conmemorar el Día del Niño con entrega estandarizada y masiva."
+        },
+        { 
+            id: 9, 
+            name: "Retiros", 
+            vol: 11747, 
+            botTime: 1.383, 
+            botCost: 45000,
+            exitosos: 9797,
+            fallidos: 1950,
+            pctOk: 83.4,
+            estrategia: "Comunicación masiva dirigida al personal en proceso de retiro o inactivo, garantizando trazabilidad total."
+        },
+        { 
+            id: 10, 
+            name: "Más Bienestar", 
+            vol: 13388, 
+            botTime: 1.533, 
+            botCost: 55000,
+            exitosos: 12447,
+            fallidos: 941,
+            pctOk: 93.0,
+            estrategia: "Envío masivo unificado al personal con notificaciones y novedades del área de Bienestar."
+        },
+        // 👇 AGREGA NUEVAS CAMPAÑAS AQUÍ 👇
+        { 
+            id: 11, 
+            name: "Mes del trabajo", 
+            vol: 14324, 
+            botTime: 1.33, 
+            botCost: 71620,
+            exitosos: 13322,
+            fallidos: 1002,
+            pctOk: 93.0,
+            estrategia: "Envío masivo unificado al personal por el mes del trabajo."
+        },
+        { 
+            id: 12, 
+            name: "Dia de la Madre", 
+            vol: 14792, 
+            botTime: 1, 
+            botCost: 73960,
+            exitosos: 13461,
+            fallidos: 1331,
+            pctOk: 91.0,
+            estrategia: "Envío masivo unificado al personal del dia de la madre."
+        },
+        { 
+            id: 13, 
+            name: "Noticasalimpia", 
+            vol: 14781, 
+            botTime: 1.02, 
+            botCost: 73905,
+            exitosos: 13303,
+            fallidos: 1478,
+            pctOk: 90.0,
+            estrategia: "Envío masivo unificado al personal nuevo espacio noticasalimpia."
+        },
+        { 
+            id: 14, 
+            name: "Polla Casalimpia", 
+            vol: 14911, 
+            botTime: 1.40, 
+            botCost: 74555,
+            exitosos: 13346,
+            fallidos: 1565,
+            pctOk: 89.5,
+            estrategia: "Envío masivo unificado al personal nuevo espacio polla casalimpia en sic3."
+        },
+        { 
+            id: 15, 
+            name: "Instructivo Polla Casalimpia", 
+            vol: 14911, 
+            botTime: 1, 
+            botCost: 74555,
+            exitosos: 13346,
+            fallidos: 1565,
+            pctOk: 89.5,
+            estrategia: "Envío masivo unificado al personal instructivo nuevo espacio polla casalimpia en sic3."
+        },
+        { 
+            id: 16, 
+            name: "Jornada Electoral", 
+            vol: 14467, 
+            botTime: 1.10, 
+            botCost: 72335,
+            exitosos: 13310,
+            fallidos: 1157,
+            pctOk: 92.0,
+            estrategia: "Envío masivo unificado al personal precauciones en la jornada electoral"
+        },
+        { 
+            id: 17, 
+            name: "Día del padre", 
+            vol: 14467, 
+            botTime: 1.10, 
+            botCost: 72335,
+            exitosos: 13310,
+            fallidos: 1157,
+            pctOk: 92.0,
+            estrategia: "Envío masivo unificado al personal precauciones en la jornada electoral"
+        },
+        { 
+            id: 18, 
+            name: "Disminucion IT 42 horas", 
+            vol: 13098, 
+            botTime: 1.02, 
+            botCost: 65490,
+            exitosos: 12312,
+            fallidos: 786,
+            pctOk: 94.0,
+            estrategia: "Envío masivo unificado al personal informacion general disminucion IT"
+        },
+        { 
+            id: 19, 
+            name: "Reglamento Interno", 
+            vol: 14479, 
+            botTime: 1, 
+            botCost: 72395,
+            exitosos: 13176,
+            fallidos: 1303,
+            pctOk: 91.0,
+            estrategia: "Envío masivo unificado al personal informacion general reglamento interno"
+        },
+        { 
+            id: 20, 
+            name: "Noticasalimpia Jun - Jul", 
+            vol: 14782, 
+            botTime: 1, 
+            botCost: 73910,
+            exitosos: 13525,
+            fallidos: 1256,
+            pctOk: 91.5,
+            estrategia: "Envío masivo unificado al personal informacion noticasalimpia ed jun - jul"
+        },
+        { 
+            id: 21, 
+            name: "Plan CEL TIGO", 
+            vol: 13817, 
+            botTime: 0.75, 
+            botCost: 73910,
+            exitosos: 12850,
+            fallidos: 967,
+            pctOk: 93.0,
+            estrategia: "Envío masivo unificado al personal informacion plant TIGO con casalimpia"
+        },
+        { 
+            id: 22, 
+            name: "Dotaciones 2", 
+            vol: 13974, 
+            botTime: 0.98, 
+            botCost: 69870,
+            exitosos: 13066,
+            fallidos: 908,
+            pctOk: 93.5,
+            estrategia: "Envío masivo unificado al personal con informacion para confirmar tallas en dotaciones"
+        }
+
+        
+    ];
+
+    // ==========================================
+    // CONSTANTES Y FORMATEADORES
+    // ==========================================
+    const COSTO_REAL_EMPRESA = 2863086;
+    const HORAS_MES = 220;
+    const COSTO_MINUTO = (COSTO_REAL_EMPRESA / HORAS_MES) / 60;
+    
+    const formatter = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    const numFmt = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const intFmt = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    const millionsFormatter = (value) => "$" + (value / 1000000).toFixed(1).replace('.', ',') + " M";
+
+    // Variables Globales Dinámicas
+    let TOTAL_BOT_COST = 0;
+    let TOTAL_BOT_TIME = 0;
+    let TOTAL_VOL = 0;
+
+    // ==========================================
+    // FUNCIÓN 1: RENDERIZAR HTML DINÁMICO (Se corre 1 vez al cargar)
+    // ==========================================
+    function renderDynamicContent() {
+        const tablaBody = document.getElementById('tabla-body');
+        const cardsContainer = document.getElementById('cards-container');
+        
+        let tablaHTML = "";
+        let cardsHTML = "";
+
+        campaigns.forEach(c => {
+            // Acumular totales base
+            TOTAL_BOT_COST += c.botCost;
+            TOTAL_BOT_TIME += c.botTime;
+            TOTAL_VOL += c.vol;
+
+            // 1. Construir Filas de Tabla
+            tablaHTML += `
+                <tr>
+                    <td style="font-weight: 600; color: var(--color-azul-logo);">${c.name}</td>
+                    <td>${intFmt.format(c.vol)}</td>
+                    <td>${formatter.format(c.botCost)}</td>
+                    <td id="tbl-cost-${c.id}">-</td>
+                    <td id="tbl-save-${c.id}" style="font-weight: bold;">-</td>
+                </tr>
+            `;
+
+            // 2. Construir Tarjetas Mini-Fichas
+            cardsHTML += `
+                <div class="campaign-card avoid-break">
+                    <div>
+                        <div class="campaign-title">
+                            ${c.name}
+                            <span class="vol-badge">${intFmt.format(c.vol)} envíos</span>
+                        </div>
+                        
+                        <!-- Bloque Tiempos -->
+                        <div class="data-row"><span class="data-label">Tiempo Bot:</span> <span class="data-value">${numFmt.format(c.botTime)} h</span></div>
+                        <div class="data-row"><span class="data-label">Manual Est.:</span> <span class="data-value" id="grd-man-${c.id}">-</span></div>
+                        <div class="data-row"><span class="data-label">Tiempo Ahorrado:</span> <span class="data-value green" id="grd-save-${c.id}">-</span></div>
+                        
+                        <!-- Bloque Impacto (Exitos/Fallos) -->
+                        <div style="margin-top: 15px; border-top: 1px dashed #cbd5e1; padding-top: 10px;">
+                            <div class="data-row">
+                                <span class="data-label">Exitosos:</span> 
+                                <span class="data-value" style="color: #16A34A;">${intFmt.format(c.exitosos)} (${c.pctOk}%)</span>
+                            </div>
+                            <div class="data-row">
+                                <span class="data-label">Fallidos:</span> 
+                                <span class="data-value" style="color: #ef4444;">${intFmt.format(c.fallidos)} (${(100 - c.pctOk).toFixed(1)}%)</span>
+                            </div>
+                            <div class="mini-progress-bg">
+                                <div class="mini-progress-ok" style="width: ${c.pctOk}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bloque Estrategia -->
+                    <div class="strategy-mini">
+                        <strong>Estrategia:</strong> ${c.estrategia}
+                    </div>
+                </div>
+            `;
+        });
+
+        // Agregar fila de Total a la tabla
+        tablaHTML += `
+            <tr class="total-row">
+                <td>TOTAL CONSOLIDADO</td>
+                <td>${intFmt.format(TOTAL_VOL)}</td>
+                <td>${formatter.format(TOTAL_BOT_COST)}</td>
+                <td id="tbl-cost-total">-</td>
+                <td id="tbl-save-total" style="color: #16A34A;">-</td>
+            </tr>
+        `;
+
+        // Inyectar HTML generado en el DOM
+        tablaBody.innerHTML = tablaHTML;
+        cardsContainer.innerHTML = cardsHTML;
+        
+        // Cargar textos estáticos base
+        document.getElementById('kpi-total-vol').innerText = intFmt.format(TOTAL_VOL);
+        document.getElementById('kpi-total-camps').innerText = `Suma de ${campaigns.length} campañas`;
+        document.getElementById('cap-vol').innerText = intFmt.format(TOTAL_VOL);
+        document.getElementById('cap-bot-hours').innerText = numFmt.format(TOTAL_BOT_TIME);
+    }
+
+    // ==========================================
+    // FUNCIÓN 2: CALCULAR MATEMÁTICAS (Cuando se mueve el slider)
+    // ==========================================
+    function updateDashboard(mins) {
+        // Actualizar slider texto
+        document.getElementById('minutesDisplay').innerText = mins;
+        document.querySelectorAll('.dynamic-min').forEach(el => el.innerText = mins);
+
+        let totalCostoHumano = 0;
+        let totalHorasHumanas = 0;
+
+        // Recorrer el arreglo para inyectar cálculos en los IDs generados
+        campaigns.forEach((c) => {
+            const costoHumano = (c.vol * mins) * COSTO_MINUTO;
+            const ahorroDinero = costoHumano - c.botCost;
+            
+            const horasHumanas = (c.vol * mins) / 60;
+            const ahorroTiempo = horasHumanas - c.botTime;
+
+            // Actualizar Tabla
+            document.getElementById(`tbl-cost-${c.id}`).innerText = formatter.format(costoHumano);
+            
+            const tdSave = document.getElementById(`tbl-save-${c.id}`);
+            tdSave.innerText = formatter.format(ahorroDinero);
+            tdSave.style.color = ahorroDinero < 0 ? "#ef4444" : "#16A34A";
+
+            // Actualizar Tarjetas (Tiempos)
+            document.getElementById(`grd-man-${c.id}`).innerText = numFmt.format(horasHumanas) + " h";
+            document.getElementById(`grd-save-${c.id}`).innerText = numFmt.format(ahorroTiempo) + " h";
+
+            // Sumatorias Maestras
+            totalCostoHumano += costoHumano;
+            totalHorasHumanas += horasHumanas;
+        });
+
+        // ----------------------------------------
+        // Actualizar Totales Maestros en la UI
+        // ----------------------------------------
+        const totalAhorroDinero = totalCostoHumano - TOTAL_BOT_COST;
+        const totalAhorroTiempo = totalHorasHumanas - TOTAL_BOT_TIME;
+
+        // KPI Top
+        document.getElementById('kpi-total-cost').innerText = millionsFormatter(totalAhorroDinero);
+        document.getElementById('kpi-total-cost-exact').innerText = formatter.format(totalAhorroDinero) + " COP exactos";
+        document.getElementById('kpi-time-saved').innerText = intFmt.format(Math.round(totalAhorroTiempo)) + "h";
+        document.getElementById('kpi-time-saved-sub').innerText = `${intFmt.format(Math.round(totalHorasHumanas))}h Humanas - ${Math.round(TOTAL_BOT_TIME)}h Bot`;
+
+        // Totales Tabla
+        document.getElementById('tbl-cost-total').innerText = formatter.format(totalCostoHumano);
+        document.getElementById('tbl-save-total').innerText = formatter.format(totalAhorroDinero);
+
+        // Capacidad Inviable
+        document.getElementById('cap-hours').innerText = intFmt.format(Math.round(totalHorasHumanas));
+        const months = (totalHorasHumanas / HORAS_MES).toFixed(1);
+        document.getElementById('cap-months').innerText = months.replace('.', ',');
+        const people = Math.round(totalHorasHumanas / TOTAL_BOT_TIME);
+        document.getElementById('cap-people').innerText = intFmt.format(people);
+
+        // Resumen Final Fondo
+        document.getElementById('sum-net-savings').innerText = formatter.format(totalAhorroDinero) + " COP";
+        document.getElementById('sum-time-saved').innerText = intFmt.format(Math.round(totalAhorroTiempo)) + " Horas";
+    }
+
+    // ==========================================
+    // INICIALIZADOR
+    // ==========================================
+    window.onload = function() {
+        renderDynamicContent(); // Construye el HTML dinámico
+        updateDashboard(document.getElementById('timeSlider').value); // Calcula por primera vez
+    };
+</script>
+
+</body>
+</html>

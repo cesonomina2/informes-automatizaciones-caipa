@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación Técnica | Portal de Autogestión WhatsApp - Casalimpia</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&family=Roboto:wght@300;400;500;700&family=Source+Code+Pro:wght@500;600&display=swap');
+
+        :root {
+            --color-principal: #0085CA;
+            --color-azul-oscuro: #005A8B;
+            --color-verde-logo: #8DC63F;
+            --color-verde-oscuro: #5E8C1E;
+            --color-texto: #333333;
+            --color-gris-suave: #666666;
+            --bg-body: #525659;
+            --bg-doc: #ffffff;
+            --sombra-suave: 0 4px 20px rgba(0, 133, 202, 0.1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--color-texto);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- BARRA DE NAVEGACIÓN SUPERIOR (NO SE IMPRIME) --- */
+        .nav-bar {
+            max-width: 21.59cm;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-volver {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.12);
+            padding: 8px 15px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .btn-volver:hover { background: rgba(255,255,255,0.22); }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .btn-top-print {
+            background-color: var(--color-principal);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .btn-top-print:hover { background-color: var(--color-azul-oscuro); }
+        .firma {
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- HOJA TAMAÑO CARTA (21.59cm de ancho) --- */
+        .document-sheet {
+            background-color: var(--bg-doc);
+            width: 100%;
+            max-width: 21.59cm;
+            margin: 0 auto;
+            padding: 2.0cm 2.1cm;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            border-radius: 2px;
+            overflow-wrap: break-word;
+        }
+
+        /* --- ENCABEZADO CORPORATIVO --- */
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 18px;
+            border-bottom: 3px solid var(--color-principal);
+        }
+        .brand-logo {
+            height: 72px;
+            width: auto;
+            flex-shrink: 0;
+            display: block;
+        }
+        .title-block {
+            flex-grow: 1;
+            text-align: right;
+        }
+        .doc-tag {
+            display: inline-block;
+            background-color: #E6F4FB;
+            color: var(--color-principal);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 50px;
+            margin-bottom: 6px;
+            border: 1px solid #BCE3F7;
+        }
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--color-principal);
+            font-size: 1.42rem;
+            text-transform: uppercase;
+            margin: 0;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--color-gris-suave);
+            margin-top: 5px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        /* --- TIPOGRAFÍA Y SECCIONES --- */
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.18rem;
+            color: #1E293B;
+            border-left: 5px solid var(--color-principal);
+            padding-left: 10px;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #F0F9FF 0%, rgba(255,255,255,0) 100%);
+            padding-top: 5px;
+            padding-bottom: 5px;
+            page-break-after: avoid;
+            break-after: avoid;
+        }
+        h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.0rem;
+            color: var(--color-azul-oscuro);
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            page-break-after: avoid;
+            break-after: avoid;
+        }
+        h4 {
+            font-size: 0.92rem;
+            color: #334155;
+            margin-top: 14px;
+            margin-bottom: 6px;
+            font-weight: 700;
+            page-break-after: avoid;
+            break-after: avoid;
+        }
+        p, li {
+            font-size: 9.5pt;
+            color: #333333;
+            text-align: justify;
+            margin-bottom: 8px;
+        }
+        ul, ol {
+            margin-top: 6px;
+            margin-bottom: 12px;
+            padding-left: 22px;
+        }
+
+        /* --- TABLAS TÉCNICAS (BLINDADAS PARA IMPRESIÓN CARTA) --- */
+        .tech-info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 22px;
+            font-size: 8.8pt;
+            border: 1px solid #CBD5E1;
+            table-layout: fixed;
+        }
+        .tech-info-table th {
+            background-color: var(--color-principal);
+            color: #ffffff;
+            text-align: left;
+            padding: 7px 10px;
+            font-weight: 700;
+            font-size: 8.5pt;
+            text-transform: uppercase;
+            border: 1px solid #0073B1;
+        }
+        .tech-info-table td {
+            padding: 6px 10px;
+            border: 1px solid #CBD5E1;
+            vertical-align: top;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .tech-info-table tr:nth-child(even) td:not(.td-label) {
+            background-color: #FAFCFF;
+        }
+        .td-label {
+            background-color: #F1F5F9;
+            font-weight: 700;
+            width: 26%;
+            color: #334155;
+        }
+
+        /* --- BADGES E INDICADORES --- */
+        .badge {
+            padding: 2px 8px;
+            border-radius: 50px;
+            font-size: 7.5pt;
+            font-weight: 700;
+            color: white;
+            display: inline-block;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .badge-azul { background-color: var(--color-principal); }
+        .badge-verde { background-color: var(--color-verde-logo); color: #1a2e05; }
+        .badge-ambar { background-color: #D97706; }
+        .badge-rojo { background-color: #DC2626; }
+        .badge-gris { background-color: #475569; }
+        .badge-morado { background-color: #7C3AED; }
+
+        code {
+            font-family: 'Source Code Pro', monospace;
+            background-color: #F1F5F9;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 8.4pt;
+            color: #0F172A;
+            border: 1px solid #E2E8F0;
+            word-break: break-word;
+        }
+
+        /* --- CAJAS DE ALERTA Y SEGURIDAD --- */
+        .alert-box {
+            background: #FFFBEB;
+            padding: 11px 14px;
+            border: 1px solid #FDE68A;
+            border-left: 4px solid #F59E0B;
+            border-radius: 4px;
+            color: #78350F;
+            font-size: 9pt;
+            margin: 14px 0;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .security-box {
+            background: #F0FDF4;
+            padding: 11px 14px;
+            border: 1px solid #BBF7D0;
+            border-left: 4px solid var(--color-verde-logo);
+            border-radius: 4px;
+            color: #14532D;
+            font-size: 9pt;
+            margin: 14px 0;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        /* --- TARJETAS DE ARQUITECTURA / SEGURIDAD (2 COLUMNAS) --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 14px 0 18px 0;
+        }
+        .feature-card {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-top: 3px solid var(--color-principal);
+            border-radius: 6px;
+            padding: 12px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .feature-card.green-top {
+            border-top-color: var(--color-verde-logo);
+        }
+        .feature-card h4 {
+            margin: 0 0 6px 0;
+            color: var(--color-principal);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+        }
+        .feature-card.green-top h4 {
+            color: var(--color-verde-oscuro);
+        }
+        .feature-card p {
+            margin: 0;
+            font-size: 8.8pt;
+            text-align: left;
+        }
+
+        /* --- CONTENEDORES DE CAPTURAS DE FLUJOS N8N --- */
+        .diagram-container {
+            margin: 18px 0 24px 0;
+            text-align: center;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .diagram-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.88rem;
+            color: #1E293B;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-align: left;
+            border-left: 3px solid var(--color-verde-logo);
+            padding-left: 8px;
+            text-transform: uppercase;
+        }
+        .tech-diagram {
+            width: 100%;
+            max-width: 100%;
+            max-height: 9.5cm;
+            object-fit: contain;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: none;
+        }
+        .screenshot-placeholder {
+            background-color: #F8FAFC;
+            border: 1.5px dashed #94A3B8;
+            border-radius: 6px;
+            padding: 16px;
+            text-align: left;
+            color: #475569;
+            font-size: 8.6pt;
+        }
+        .placeholder-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: var(--color-principal);
+            font-size: 0.88rem;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        .img-caption {
+            font-size: 8pt;
+            color: #64748B;
+            margin-top: 6px;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* --- CASOS DE USO Y VISTAS PREVIAS WHATSAPP --- */
+        .use-case-box {
+            background-color: #F9FAFB;
+            border: 1px solid #E2E8F0;
+            border-left: 4px solid var(--color-principal);
+            border-radius: 4px;
+            padding: 12px 14px;
+            margin: 14px 0;
+            font-size: 8.8pt;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .use-case-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 14px;
+            align-items: center;
+        }
+        .use-case-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #1E293B;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 5px;
+        }
+        .chat-sim {
+            font-family: 'Source Code Pro', monospace;
+            font-size: 8.2pt;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 4px;
+            padding: 8px 10px;
+            margin-top: 6px;
+        }
+        .dialogue-user {
+            color: var(--color-principal);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .dialogue-bot {
+            color: #334155;
+            display: block;
+            margin-left: 10px;
+            margin-bottom: 6px;
+            border-left: 2px solid var(--color-verde-logo);
+            padding-left: 8px;
+        }
+        .whatsapp-preview {
+            display: none;
+            max-width: 220px;
+            max-height: 7.5cm;
+            width: 100%;
+            object-fit: contain;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+            border: 1px solid #CBD5E1;
+        }
+        .wa-placeholder {
+            background: #FFFFFF;
+            border: 1.5px dashed var(--color-principal);
+            border-radius: 8px;
+            padding: 12px 10px;
+            text-align: center;
+            font-size: 8pt;
+            color: #475569;
+        }
+        .wa-placeholder strong {
+            display: block;
+            color: var(--color-principal);
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 4px;
+            font-size: 8.4pt;
+            text-transform: uppercase;
+        }
+
+        /* --- FÓRMULA MATEMÁTICA --- */
+        .formula-box {
+            background: #0F172A;
+            color: #E2E8F0;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 8.4pt;
+            padding: 10px 14px;
+            border-radius: 6px;
+            margin: 10px 0;
+            text-align: center;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        /* --- BOTÓN INFERIOR PDF --- */
+        .pdf-section {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 18px;
+            border-top: 2px solid #E2E8F0;
+        }
+        .btn-pdf {
+            background-color: #1E293B;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+        .btn-pdf:hover { background-color: #0F172A; }
+
+        .doc-footer {
+            margin-top: 28px;
+            padding-top: 10px;
+            border-top: 1px solid #E2E8F0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 7.8pt;
+            color: #94A3B8;
+        }
+
+        /* --- ADAPTACIÓN MÓVILES --- */
+        @media (max-width: 768px) {
+            body { padding: 0; background-color: #f0f0f0; }
+            .nav-bar { padding: 10px; max-width: 100%; }
+            .document-sheet { width: 100%; max-width: 100%; margin: 0; padding: 18px; box-shadow: none; }
+            .header-container { flex-direction: column; text-align: center; gap: 12px; }
+            .title-block { text-align: center; }
+            .cards-grid, .use-case-grid { grid-template-columns: 1fr; }
+        }
+
+        /* --- REGLAS ESTRICTAS DE IMPRESIÓN TAMAÑO CARTA (LETTER) --- */
+        @media print {
+            @page {
+                size: letter portrait;
+                margin: 1.5cm 1.6cm;
+            }
+            html, body {
+                width: 100%;
+                background-color: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .nav-bar, .pdf-section {
+                display: none !important;
+            }
+            .document-sheet {
+                box-shadow: none !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                border: none !important;
+                padding: 0 !important;
+            }
+            h2, h3, h4 {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+            tr, .feature-card, .alert-box, .security-box, .diagram-container, .use-case-box, .formula-box {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .page-break-before {
+                page-break-before: always !important;
+                break-before: page !important;
+            }
+            table.tech-info-table {
+                width: 100% !important;
+                font-size: 8.3pt !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-bar">
+        <a href="#" class="btn-volver">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+            Volver al Portal
+        </a>
+        <div class="nav-actions">
+            <button onclick="window.print()" class="btn-top-print">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+                Exportar PDF (Carta)
+            </button>
+            <div class="firma">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                JCEP
+            </div>
+        </div>
+    </div>
+
+    <div class="document-sheet">
+
+        <!-- ENCABEZADO CORPORATIVO -->
+        <div class="header-container">
+            <img src="https://empresas.casalimpia.com/wp-content/uploads/2024/08/logo-casa-limpia.png" alt="Casalimpia S.A." class="brand-logo">
+            <div class="title-block">
+                <span class="doc-tag">Documentación Técnica Corporativa</span>
+                <h1>Portal de Autogestión WhatsApp</h1>
+                <div class="subtitle">Desprendibles de Nómina, Certificaciones Laborales y Marcaciones de Ingreso / Salida</div>
+            </div>
+        </div>
+
+        <!-- FICHA TÉCNICA -->
+        <table class="tech-info-table">
+            <tr><td class="td-label">Compañía:</td><td>Casalimpia S.A.</td></tr>
+            <tr><td class="td-label">Plataforma de Automatización:</td><td>n8n (Workflow Automation — Integración vía servicios REST / HTTP)</td></tr>
+            <tr><td class="td-label">Ecosistema Operativo:</td><td>5 Flujos Automatizados (1 Flujo Principal Conversacional + 4 Flujos de Soporte Operativo)</td></tr>
+            <tr><td class="td-label">Canal de Atención:</td><td>WhatsApp Business Cloud API (Meta Graph API v19.0)</td></tr>
+            <tr><td class="td-label">Sistemas Integrados:</td><td>Supabase (PostgreSQL), Novasoft Web API (ERP Nómina), SIC API (Operaciones) y Google Workspace API</td></tr>
+            <tr><td class="td-label">Zona Horaria Estandarizada:</td><td><code>America/Bogota</code> (UTC-5) parametrizada en motor lógico y registros transaccionales</td></tr>
+            <tr><td class="td-label">Estado y Cumplimiento:</td><td><span class="badge badge-verde">PRODUCCIÓN</span> &nbsp;<span class="badge badge-azul">SEGURIDAD RLS</span> &nbsp;<span class="badge badge-gris">LEY 1581 / 2012</span></td></tr>
+        </table>
+
+        <!-- 1. RESUMEN EJECUTIVO -->
+        <h2>1. Resumen Ejecutivo</h2>
+        <p>El <strong>Portal de Autogestión WhatsApp</strong> de Casalimpia S.A. centraliza en un canal corporativo único los tres servicios de mayor demanda operativa y administrativa de los colaboradores: la consulta de <strong>desprendibles de nómina</strong>, la expedición inmediata de <strong>certificaciones laborales</strong> (tanto para personal activo como para excolaboradores) y el <strong>registro georreferenciado de asistencia (ingreso y salida)</strong> integrado en línea con el Sistema de Información Casalimpia (SIC).</p>
+        <p>La solución opera sobre una arquitectura modular basada en gestión de estados en <strong>Supabase</strong> y orquestación de procesos en <strong>n8n</strong>, optimizando los tiempos de atención de Gestión Humana y Operaciones. Incorpora verificación de identidad mediante validación cruzada de línea telefónica registrada en Novasoft, persistencia semanal de sesión para agilizar trámites recurrentes, validación matemática de geocerca mediante fórmula de Haversine (radio autorizado de 300 metros), esquema de contingencia ante intermitencias de red y un modelo de trazabilidad para la distribución de costos de mensajería por unidad de negocio (<code>area_cobro</code>).</p>
+
+        <!-- 2. ARQUITECTURA Y MODELO DE DATOS -->
+        <h2>2. Arquitectura Tecnológica y Modelo de Datos (Supabase)</h2>
+        <h3>2.1. Componentes de Integración</h3>
+        <ul>
+            <li><strong>Orquestador Conversacional (n8n + WhatsApp Cloud API):</strong> Gestiona la recepción de eventos mediante webhooks en tiempo real, administra menús interactivos estandarizados y entrega documentos PDF procesados directamente en memoria binaria sin exposición en repositorios públicos.</li>
+            <li><strong>ERP de Nómina (Novasoft Web API):</strong> Fuente primaria de validación de identidad, contraste de números telefónicos autorizados (<code>telCel</code> / <code>telRes</code>), clasificación organizacional y emisión de comprobantes de pago codificados en Base64.</li>
+            <li><strong>Sistema de Información Casalimpia (SIC API Producción):</strong> Suministra en tiempo real los frentes de trabajo o sedes asignadas a cada colaborador (<code>/chatbot/frentes/usuario/{cc}</code>) y recepciona los registros de asistencia validados (<code>/chatbot/asistencias/v2</code>).</li>
+            <li><strong>Motor Documental (Google Drive &amp; Google Docs API):</strong> Genera copias temporales de las plantillas corporativas oficiales según el estado laboral, reemplaza etiquetas dinámicas con concordancia gramatical, exporta el documento a formato PDF y elimina de inmediato el archivo de trabajo.</li>
+            <li><strong>Base de Datos Operativa (Supabase PostgreSQL):</strong> Administra el control de sesiones conversacionales, el almacenamiento seguro de tokens de integración, la cola de sincronización diferida hacia el SIC y el registro histórico de transacciones.</li>
+        </ul>
+
+        <h3>2.2. Estructura de Tablas en Supabase</h3>
+        <table class="tech-info-table">
+            <thead>
+                <tr>
+                    <th style="width: 24%;">Tabla Supabase</th>
+                    <th style="width: 22%;">Función Principal</th>
+                    <th style="width: 54%;">Columnas Clave y Descripción Técnica</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>ChatBOT-sesiones</code></td>
+                    <td>Control de Estados y Sesión Semanal</td>
+                    <td><code>telefono</code> (PK), <code>paso</code> (<code>G-0</code> a <code>M-6</code>), <code>contador_msj</code> (acumulador de mensajes de la interacción activa), <code>cedula</code>, <code>nombre</code>, <code>estado_empleado</code> (<code>ACTIVO</code>/<code>RETIRADO</code>), <code>rol</code> (<code>OPERATIVO</code>/<code>ADMINISTRATIVO</code>), <code>cod_cco</code>, <code>nom_cco</code>, <code>cod_cl3</code>, <code>jefatura_concat</code>, campos transitorios para marcación a terceros (<code>cedula_tercero</code>, <code>nombre_tercero</code>, <code>cod_cco_tercero</code>) y <code>updated_at</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>ChatBOT-historial</code></td>
+                    <td>Auditoría Transaccional y Costos</td>
+                    <td><code>fecha</code> (hora oficial Colombia), <code>celular</code>, <code>cedula</code>, <code>nombre</code>, <code>jefatura</code>, <code>accion</code>, <code>detalle</code>, <code>area_cobro</code> (<code>GENERAL</code>, <code>DESPRENDIBLES</code>, <code>CERTIFICADOS</code>, <code>MARCACIONES</code>) y <code>mensajes_enviados</code> (contabilización exacta por solicitud finalizada, cancelada o cerrada por inactividad).</td>
+                </tr>
+                <tr>
+                    <td><code>ChatBOT-marcaciones</code></td>
+                    <td>Trazabilidad GPS y Sincronización SIC</td>
+                    <td><code>id</code>, <code>fecha_hora</code>, <code>telefono</code>, <code>cedula</code>, <code>nombre_marcacion</code>, <code>centro_costos_marcacion</code>, <code>cedula_creador</code>, <code>nombre_creador</code>, <code>centro_costos_creador</code>, <code>tipo_marcacion</code>, <code>latitud</code>, <code>longitud</code>, <code>distancia_metros</code>, <code>frente</code>, <code>id_sucursal</code>, <code>estado_sic</code> (<code>PENDIENTE</code>, <code>SINCRONIZADO</code>, <code>SINCRONIZADO EXTEMPORANEO</code>, <code>DUPLICADA</code>, <code>RECHAZADO</code>, <code>ERROR NODO SIC</code>) e <code>id_sic</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>ChatBOT-tokens</code></td>
+                    <td>Repositorio de Credenciales Dinámicas</td>
+                    <td><code>implementacion</code> (registro <code>BOT MARCACIONES</code>), <code>access_token</code> (JWT vigente), <code>refresh_token</code> y <code>fecha_actualizacion</code>. Centraliza la sesión autenticada frente al servidor del SIC.</td>
+                </tr>
+                <tr>
+                    <td><code>0_planta_personal</code></td>
+                    <td>Tabla Maestra Sincronizada (24h)</td>
+                    <td><code>codEmp</code>, <code>numIde</code>, <code>tipTip</code>, <code>nomEmp</code>, <code>sexo</code>, <code>nomEst</code>, <code>fecIng</code>, <code>fecEgr</code>, <code>nomCar</code>, <code>salBas</code>, <code>tipoContdesc</code> y <code>ccfDesc</code>. Provee los datos laborales consolidados para la emisión ágil de certificaciones.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 3. ESQUEMA DE SEGURIDAD Y CONTROLES ANTIFRAUDE -->
+        <h2>3. Seguridad de la Información y Controles Antifraude</h2>
+        <p>El sistema implementa controles técnicos en múltiples capas orientados a garantizar el cumplimiento de la Ley 1581 de 2012 (Protección de Datos Personales) y asegurar la veracidad de los registros operativos en campo:</p>
+
+        <div class="cards-grid">
+            <div class="feature-card">
+                <h4>1. Restricción Total de Acceso Público (RLS)</h4>
+                <p>Las tablas operativas en Supabase cuentan con políticas de <strong>Row Level Security (RLS)</strong> activas sin permisos de consulta anónima o pública. Ningún cliente externo puede leer sesiones, historiales, tokens ni coordenadas; el intercambio de datos se ejecuta exclusivamente servidor a servidor mediante credenciales cifradas.</p>
+            </div>
+            <div class="feature-card">
+                <h4>2. Validación Cruzada de Identidad</h4>
+                <p>El ingreso de un número de documento no otorga acceso por sí solo. El flujo toma el identificador telefónico remitente autenticado por Meta (<code>from</code>) y exige correspondencia exacta de los últimos dígitos significativos frente a los campos <code>telCel</code> <strong>o</strong> <code>telRes</code> registrados en Novasoft.</p>
+            </div>
+            <div class="feature-card green-top">
+                <h4>3. Verificación de Autenticidad de Ubicación GPS</h4>
+                <p>Durante la captura de asistencia (<code>M-4</code>), el sistema audita la estructura del objeto <code>location</code> recibido desde WhatsApp. Únicamente admite lecturas directas de GPS donde los atributos <code>location.name</code> y <code>location.address</code> se encuentren vacíos, rechazando ubicaciones seleccionadas mediante el buscador de mapas.</p>
+            </div>
+            <div class="feature-card green-top">
+                <h4>4. Geocerca Haversine y Cruce de Sedes</h4>
+                <p>Las coordenadas reportadas se validan frente a las sedes activas del colaborador en el SIC exigiendo una distancia máxima de <strong>300 metros</strong>. En registros efectuados por supervisores para personal a cargo, se exige coincidencia estricta de <code>idSucursal</code> entre las sedes asignadas a ambos funcionarios.</p>
+            </div>
+        </div>
+
+        <div class="formula-box">
+            Fórmula Esférica Haversine (R = 6,371,000 m): &nbsp;
+            a = sin²(&Delta;&phi;/2) + cos(&phi;₁)&middot;cos(&phi;₂)&middot;sin²(&Delta;&lambda;/2) &nbsp;|&nbsp;
+            d = round( 2 &middot; R &middot; atan2(&radic;a, &radic;(1&minus;a)) ) &le; 300 m
+        </div>
+
+        <!-- 4. INGENIERÍA DETALLADA DE LOS 5 FLUJOS -->
+        <h2 class="page-break-before">4. Descripción Técnica de los Flujos Automatizados (n8n)</h2>
+        <p>La solución está estructurada en cinco flujos independientes que separan la atención interactiva al colaborador de los procesos programados de autenticación, gestión de sesiones y sincronización operativa. Ningún flujo ni documento técnico expone credenciales o llaves de acceso en texto plano.</p>
+
+        <!-- FLUJO 1: GESTOR DE TOKENS -->
+        <h3>4.1. Flujo 1: Gestor de Tokens de Autenticación SIC</h3>
+        <p>Mantiene disponible de manera ininterrumpida un token JWT vigente para las consultas de frentes y el registro de asistencias hacia el SIC, optimizando los tiempos de respuesta del flujo conversacional y evitando múltiples peticiones de autenticación concurrentes.</p>
+        <ul>
+            <li><strong>Actualización Periódica por Refresh Token (Cada 13 Minutos):</strong> Un proceso programado consulta el <code>refresh_token</code> almacenado en <code>ChatBOT-tokens</code> (identificador <code>BOT MARCACIONES</code>), invoca el servicio <code>/auth/refresh</code> del SIC y registra el nuevo par <code>access_token</code> / <code>refresh_token</code> junto con su estampa de actualización.</li>
+            <li><strong>Renovación Programada de Ciclo Completo (Cada 5 Días — 03:00 AM):</strong> Mediante programación Cron (<code>0 3 */5 * *</code>), ejecuta una autenticación primaria en <code>/usuario/login</code> para renovar preventivamente la cadena de credenciales antes de su expiración máxima en el servidor destino.</li>
+            <li><strong>Mecanismo de Recuperación Automática ante Fallos:</strong> El nodo de refresco cuenta con enrutamiento controlado de errores (<code>continueErrorOutput</code>) conectado directamente al nodo de autenticación principal. En caso de reinicio del servidor del SIC o invalidación anticipada de sesiones, el flujo ejecuta automáticamente un inicio de sesión limpio y restablece el token operativo sin intervención manual.</li>
+        </ul>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Arquitectura n8n — Flujo 1: Gestor de Tokens SIC</div>
+            <img src="flujo_1_gestor_tokens.png" alt="Diagrama Flujo 1 Gestor de Tokens SIC" class="tech-diagram"
+                 onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+            <div class="screenshot-placeholder">
+                <div class="placeholder-header">Espacio Reservado para Diagrama — Archivo: <code>flujo_1_gestor_tokens.png</code></div>
+                <strong>Contenido del diagrama:</strong> Vista completa en n8n de las dos secuencias programadas (renovación cada 5 días mediante autenticación primaria y actualización cada 13 minutos mediante token de refresco, incluyendo la conexión de recuperación automática desde la salida de error).
+            </div>
+            <div class="img-caption">Figura 1. Flujo automatizado de actualización periódica y recuperación automática de credenciales SIC.</div>
+        </div>
+
+        <!-- FLUJO 2: CHATBOT UNIFICADO -->
+        <h3>4.2. Flujo 2: ChatBOT Unificado Principal</h3>
+        <p>Constituye el flujo central de interacción con el usuario. Procesa los eventos entrantes de WhatsApp, descarta confirmaciones técnicas de lectura para atender exclusivamente mensajes efectivos, consulta el estado actual del número telefónico en <code>ChatBOT-sesiones</code> y dirige la conversación conforme a las reglas de negocio institucionales.</p>
+
+        <h4>A. Comando Global de Cancelación ("cancelar") y Enrutador de Pasos</h4>
+        <p>De manera previa al enrutamiento por módulos, el nodo condicional <em>IF - Quiere Cancelar?</em> verifica si el colaborador ingresó la palabra <code>cancelar</code>. De cumplirse esta condición, el sistema registra los mensajes utilizados hasta ese punto en <code>ChatBOT-historial</code> bajo la acción <code>SESION CANCELADA</code> (asignándolos al centro de costo correspondiente según el paso activo: <code>MARCACIONES</code>, <code>DESPRENDIBLES</code> o <code>GENERAL</code>), limpia los campos temporales, restablece la sesión al paso <code>G-0</code> con <code>contador_msj = 0</code> (<strong>manteniendo la validación semanal de identidad</strong>) y notifica al usuario la finalización de la solicitud.</p>
+
+        <table class="tech-info-table">
+            <thead>
+                <tr>
+                    <th style="width: 12%;">Código Paso</th>
+                    <th style="width: 24%;">Etapa / Módulo</th>
+                    <th style="width: 64%;">Lógica Operativa y Reglas de Transición</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>G-0</code></td>
+                    <td>Inicio de Interacción</td>
+                    <td>Verifica si el teléfono cuenta con <code>cedula</code> validada en la semana actual. Si <strong>no registra</strong>, envía el mensaje de bienvenida con autorización de tratamiento de datos (Ley 1581/2012) y avanza a <code>G-1</code>. Si <strong>ya registra</strong>, avanza directamente a <code>G-2</code> presentando el Menú Principal.</td>
+                </tr>
+                <tr>
+                    <td><code>G-1</code></td>
+                    <td>Validación de Identidad</td>
+                    <td>Consulta el documento en Novasoft y contrasta el teléfono remitente contra <code>telCel</code> y <code>telRes</code>. Si no coincide, registra <code>NO AUTORIZADO</code>, informa la restricción y reinicia a <code>G-0</code>. Si coincide, determina estado laboral y rol, almacena la sesión semanal, contabiliza el ingreso en <code>GENERAL</code> y presenta el Menú Principal (<code>G-2</code>).</td>
+                </tr>
+                <tr>
+                    <td><code>G-2</code></td>
+                    <td>Menú Principal</td>
+                    <td>Procesa la opción seleccionada mediante botones interactivos (<code>MENU_DESPRENDIBLE</code>, <code>MENU_CERTIFICADO</code>, <code>MENU_MARCACION</code>). Ante entradas de texto no válidas, incrementa <code>contador_msj</code> y despliega nuevamente las opciones.</td>
+                </tr>
+                <tr>
+                    <td><code>D-1</code></td>
+                    <td>Desprendibles de Nómina</td>
+                    <td>Ciclo de consulta y generación de comprobantes por periodo <code>Mes-Año</code>, incorporando el botón interactivo <code>VOLVER_MENU</code> para retornar a <code>G-2</code> o solicitar periodos adicionales de forma consecutiva.</td>
+                </tr>
+                <tr>
+                    <td><code>M-2</code></td>
+                    <td>Selección Ingreso/Salida</td>
+                    <td>Recibe la selección de <code>INGRESO</code> o <code>SALIDA</code> para marcación propia (personal Operativo o Administrativo), registra <code>tipo_marcacion</code> y avanza a <code>M-4</code> solicitando la ubicación GPS.</td>
+                </tr>
+                <tr>
+                    <td><code>M-3</code></td>
+                    <td>Modalidad Administrativa</td>
+                    <td>Exclusivo para perfil <code>ADMINISTRATIVO</code>. Permite seleccionar entre registro propio (<em>"Para mí"</em>, redirigiendo a <code>M-2</code>) o registro para personal a cargo (<em>"Para un colaborador"</em>, avanzando a <code>M-5</code>).</td>
+                </tr>
+                <tr>
+                    <td><code>M-4</code></td>
+                    <td>Validación GPS y Registro</td>
+                    <td>Verifica autenticidad del adjunto de ubicación, consulta sedes asignadas en el SIC, calcula distancia mediante Haversine (&le; 300 m), respalda la transacción en <code>ChatBOT-marcaciones</code> y envía el registro al SIC.</td>
+                </tr>
+                <tr>
+                    <td><code>M-5</code></td>
+                    <td>Validación de Colaborador</td>
+                    <td>Verifica en Novasoft que el documento del tercero exista y se encuentre activo, consulta en el SIC las sedes del Administrativo y del Colaborador, y valida que compartan al menos un frente de trabajo antes de pasar a <code>M-6</code>.</td>
+                </tr>
+                <tr>
+                    <td><code>M-6</code></td>
+                    <td>Tipo Marca Colaborador</td>
+                    <td>Captura la opción <code>INGRESO</code> o <code>SALIDA</code> correspondiente al colaborador validado y conduce al paso <code>M-4</code> para la verificación presencial mediante GPS en la sede compartida.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>B. Reglas de Negocio: Estado Laboral (Activos vs. Retirados) y Perfiles</h4>
+        <ul>
+            <li><strong>Identificación Integral de Estado Laboral:</strong> Dado que el ERP Novasoft contempla diversas situaciones administrativas válidas para el personal vinculado (<em>Activo, Vacaciones, Incapacidad, Licencias</em>, entre otros), el motor evalúa si el atributo <code>nomEst</code> contiene la raíz textual <code>"etirado"</code> (sin distinción de mayúsculas). De encontrarse, asigna el estado <code>RETIRADO</code>; cualquier otra denominación vigente en nómina se clasifica como <code>ACTIVO</code>.</li>
+            <li><strong>Control de Acceso por Estado:</strong> El personal con estado <code>RETIRADO</code> dispone de acceso completo a los módulos de <strong>Desprendibles de Pago</strong> y <strong>Certificaciones Laborales</strong> (expedidas bajo formato de excolaborador). Si selecciona la opción <em>Marcar Asistencia</em>, el control de restricción en <code>G-2</code> impide el acceso al módulo operativo, registra el evento en auditoría y conserva al usuario en el menú para elegir un trámite habilitado.</li>
+            <li><strong>Asignación Automática de Rol Operativo o Administrativo:</strong> Se establece durante la validación inicial evaluando el clasificador organizacional (<code>codCl3</code>) en Novasoft. Los códigos <code>001</code>, <code>029</code> y <code>030</code> asignan el perfil <code>ADMINISTRATIVO</code> (facultado para registrar asistencia propia o de terceros a cargo); los demás códigos asignan el perfil <code>OPERATIVO</code> (habilitado únicamente para asistencia propia).</li>
+        </ul>
+
+        <h4>C. Especificaciones Funcionales por Módulo</h4>
+        <ol>
+            <li><strong>Módulo de Desprendibles de Nómina (<code>D-1</code>):</strong>
+                <ul>
+                    <li>Valida mediante expresión regular la estructura del periodo solicitado en formato numérico <code>M-YYYY</code> o <code>MM-YYYY</code> (ej. <code>11-2026</code>) y verifica que corresponda a una vigencia habilitada conforme a las políticas internas de consulta de nómina en hora oficial <code>America/Bogota</code>.</li>
+                    <li>Invoca el servicio <code>CertificadoComprobantePagoPdf</code> de Novasoft, decodifica la respuesta Base64 a formato binario PDF (<code>Desprendible_{CC}_{Periodo}.pdf</code>), remite el documento vía WhatsApp y registra la transacción individual en <code>ChatBOT-historial</code>.</li>
+                    <li>Una vez entregado el archivo, restablece <code>contador_msj = 0</code> permaneciendo en el paso <code>D-1</code> y presenta el botón <em>"Volver al Menú"</em>, permitiendo descargar comprobantes adicionales sin repetir la navegación inicial.</li>
+                </ul>
+            </li>
+            <li><strong>Módulo de Certificaciones Laborales (Ejecución Directa desde <code>G-2</code>):</strong>
+                <ul>
+                    <li>Consulta mediante API REST el registro del empleado en <code>0_planta_personal</code>. En el caso excepcional de registros en proceso de sincronización diaria, la ruta controlada de excepción informa al colaborador y despliega nuevamente el menú principal.</li>
+                    <li><strong>Selección Dinámica de Plantilla:</strong> Evalúa el estado laboral en <code>0_planta_personal</code>. Para personal <strong>Retirado</strong> emplea la plantilla institucional de excolaboradores incorporando fechas de ingreso y retiro (<code>fecIng</code> y <code>fecEgr</code>). Para personal <strong>Activo</strong> utiliza la plantilla vigente detallando cargo, asignación salarial básica formateada en moneda local, modalidad contractual y caja de compensación.</li>
+                    <li><strong>Concordancia Gramatical y Gestión Documental:</strong> El procesamiento en JavaScript ajusta automáticamente artículos y pronombres según el campo <code>sexo</code> y normaliza el tipo de identificación (<code>CC, CE, PT, TI</code>). Inmediatamente después de enviar el PDF al usuario, el archivo temporal es eliminado de Google Drive y la sesión retorna al Menú Principal (<code>G-2</code>).</li>
+                </ul>
+            </li>
+            <li><strong>Módulo de Marcaciones de Asistencia, Duplicidad y Contingencia (<code>M-2</code> a <code>M-6</code>):</strong>
+                <ul>
+                    <li><strong>Doble Verificación en Marcación a Terceros:</strong> En los registros realizados por personal Administrativo para colaboradores a cargo, la asignación de sedes compartidas se verifica en dos instancias: inicialmente en <code>M-5</code> al validar la cédula del colaborador, y posteriormente en <code>M-4</code> restringiendo el cálculo de distancia Haversine de manera exclusiva a las sucursales que ambos funcionarios tienen en común dentro del SIC.</li>
+                    <li><strong>Registro Previo en Base de Datos:</strong> Toda marcación cuya ubicación cumpla el radio máximo de 300 metros se almacena <strong>en primera instancia</strong> en <code>ChatBOT-marcaciones</code> bajo estado <code>PENDIENTE</code> y, acto seguido, se transmite al servicio <code>/chatbot/asistencias/v2</code> del SIC homologando los valores <code>INGRESO &rarr; Entrada</code> y <code>SALIDA &rarr; Salida</code>.</li>
+                    <li><strong>Gestión de Respuesta, Duplicidad y Respaldo:</strong> Si el SIC confirma la operación (<code>status = "OK"</code>), la fila se actualiza a <code>SINCRONIZADO</code> almacenando el identificador retornado por el SIC. Si el SIC detecta un intento repetido en un intervalo breve (<strong>marcación duplicada</strong>), el registro se clasifica como <code>DUPLICADA</code> informando al usuario para preservar la integridad de los reportes operativos. Ante cualquier indisponibilidad temporal del SIC, el registro permanece en estado <code>PENDIENTE</code> para su transmisión diferida automática y se notifica al colaborador que su asistencia ha sido resguardada.</li>
+                </ul>
+            </li>
+        </ol>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Arquitectura n8n — Flujo 2: ChatBOT Unificado Principal</div>
+            <img src="flujo_2_chatbot_unificado.png" alt="Diagrama Flujo 2 ChatBOT Unificado Principal" class="tech-diagram"
+                 onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+            <div class="screenshot-placeholder">
+                <div class="placeholder-header">Espacio Reservado para Diagrama — Archivo: <code>flujo_2_chatbot_unificado.png</code></div>
+                <strong>Contenido del diagrama:</strong> Vista panorámica del flujo principal en n8n integrando la recepción de webhooks, control de cancelación, enrutador general de estados (<code>G-0</code> a <code>M-6</code>) y ramificaciones hacia Desprendibles, Certificaciones Laborales y Marcaciones georreferenciadas.
+            </div>
+            <div class="img-caption">Figura 2. Arquitectura integral del Flujo Principal Conversacional en n8n.</div>
+        </div>
+
+        <!-- FLUJO 3: CIERRE POR INACTIVIDAD -->
+        <h3>4.3. Flujo 3: Cierre Automático por Inactividad y Liquidación de Mensajes</h3>
+        <p>Garantiza la liberación oportuna de sesiones conversacionales inconclusas y asegura la trazabilidad contable del 100% de los mensajes salientes emitidos a través de la plataforma de Meta cuando un usuario interrumpe su interacción.</p>
+        <ol>
+            <li><strong>Monitoreo de Sesiones Activas:</strong> El proceso programado consulta periódicamente en <code>ChatBOT-sesiones</code> aquellos registros con estado diferente a reposo (<code>paso &ne; G-0</code>) cuya última actualización (<code>updated_at</code>) supere los <strong>5 minutos de inactividad</strong>. De no existir registros vencidos, la ejecución finaliza sin generar tráfico adicional.</li>
+            <li><strong>Registro Contable por Unidad de Negocio:</strong> Por cada sesión vencida, inserta el evento <code>SESION INACTIVA</code> en <code>ChatBOT-historial</code> contabilizando los mensajes acumulados más la notificación de cierre (<code>contador_msj + 1</code>), asignando automáticamente la columna <code>area_cobro</code> de acuerdo con el módulo en el que se encontraba el usuario (<code>MARCACIONES</code>, <code>DESPRENDIBLES</code> o <code>GENERAL</code>).</li>
+            <li><strong>Restablecimiento de Estado y Notificación:</strong> Actualiza el registro en <code>ChatBOT-sesiones</code> devolviendo el paso a <code>G-0</code>, reiniciando <code>contador_msj = 0</code> y limpiando variables transitorias de terceros (<strong>manteniendo intacta la cédula validada en la semana</strong>), remitiendo finalmente un mensaje informativo al colaborador.</li>
+        </ol>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Arquitectura n8n — Flujo 3: Cierre por Inactividad (5 Minutos)</div>
+            <img src="flujo_3_cierre_inactividad.png" alt="Diagrama Flujo 3 Cierre por Inactividad" class="tech-diagram"
+                 onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+            <div class="screenshot-placeholder">
+                <div class="placeholder-header">Espacio Reservado para Diagrama — Archivo: <code>flujo_3_cierre_inactividad.png</code></div>
+                <strong>Contenido del diagrama:</strong> Secuencia lineal de 5 nodos en n8n: <em>Schedule Trigger &rarr; Buscar Sesiones Inactivas &rarr; Cobrar Abandono en Historial &rarr; Reiniciar Paso a G-0 &rarr; Aviso Inactividad</em>.
+            </div>
+            <div class="img-caption">Figura 3. Flujo automatizado de liberación de sesiones inactivas y registro contable en historial.</div>
+        </div>
+
+        <!-- FLUJO 4: LIMPIEZA SEMANAL -->
+        <h3>4.4. Flujo 4: Limpieza Semanal de Sesiones</h3>
+        <p>Permite equilibrar la agilidad operativa diaria con la actualización periódica de novedades laborales, forzando una nueva validación contra el ERP Novasoft al inicio de cada semana para reflejar cambios de línea telefónica, centro de costos, rol o desvinculaciones laborales.</p>
+        <ul>
+            <li><strong>Ventana de Ejecución:</strong> Programado automáticamente todos los <strong>domingos a las 02:00 AM</strong> (expresión Cron <code>0 2 * * 0</code>).</li>
+            <li><strong>Protección de Transacciones Nocturnas en Curso (<code>paso=eq.G-0</code>):</strong> Ejecuta la depuración sobre <code>ChatBOT-sesiones</code> afectando únicamente los registros que se encuentran en estado de reposo (<code>G-0</code>). Este criterio evita interrumpir la sesión de colaboradores en turnos nocturnos que a las 02:00 AM se encuentren realizando una marcación activa.</li>
+            <li><strong>Consistencia Financiera:</strong> Dado que el Flujo 3 liquida cada 5 minutos cualquier interacción abandonada, al momento de ejecutarse la depuración dominical todos los consumos previos ya reposan debidamente contabilizados en <code>ChatBOT-historial</code>.</li>
+        </ul>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Arquitectura n8n — Flujo 4: Limpieza Semanal de Sesiones</div>
+            <img src="flujo_4_limpieza_semanal.png" alt="Diagrama Flujo 4 Limpieza Semanal" class="tech-diagram"
+                 onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+            <div class="screenshot-placeholder">
+                <div class="placeholder-header">Espacio Reservado para Diagrama — Archivo: <code>flujo_4_limpieza_semanal.png</code></div>
+                <strong>Contenido del diagrama:</strong> Flujo programado de 2 nodos en n8n: <em>Schedule Trigger (0 2 * * 0) &rarr; BORRA SESIONES (DELETE ChatBOT-sesiones?paso=eq.G-0)</em>.
+            </div>
+            <div class="img-caption">Figura 4. Proceso dominical de depuración de caché semanal para actualización obligatoria de atributos de nómina.</div>
+        </div>
+
+        <!-- FLUJO 5: CONTINGENCIA REENVÍO SIC -->
+        <h3>4.5. Flujo 5: Contingencia de Reenvío Automático al SIC</h3>
+        <p>Asegura la continuidad operativa del registro de asistencia frente a ventanas de mantenimiento o intermitencias en el servidor central del SIC, procesando de forma desatendida los registros respaldados localmente.</p>
+        <ol>
+            <li><strong>Obtención de Credencial Activa y Consulta en Orden Cronológico (Cada 10 Minutos):</strong> El proceso recupera el token vigente desde <code>ChatBOT-tokens</code> y consulta en <code>ChatBOT-marcaciones</code> todos los registros con <code>estado_sic = PENDIENTE</code> ordenados por antigüedad (<code>order=fecha_hora.asc</code>).</li>
+            <li><strong>Transmisión por Lotes Secuenciales (<code>Loop Over Items</code>):</strong> Procesa individualmente cada registro pendiente invocando <code>/chatbot/asistencias/v2</code>, enviando <strong>la fecha y hora exacta original</strong> en que el colaborador reportó su ubicación GPS (formateada en zona horaria <code>America/Bogota</code>) junto con la observación de auditoría <code>"MARCACION EXTEMPORANEA POR FALLO EN SIC"</code>.</li>
+            <li><strong>Actualización de Estado sin Interrupción de Cola:</strong>
+                <ul>
+                    <li>Si el SIC responde satisfactoriamente (<code>status = "OK"</code>), actualiza el registro en Supabase a <code>SINCRONIZADO EXTEMPORANEO</code> asociando el <code>id_sic</code> generado.</li>
+                    <li>Si el SIC reporta que la marcación ya había sido recibida previamente (<code>duplicada</code>), actualiza el estado a <code>DUPLICADA</code> para retirarla de la cola pendiente y continúa con el siguiente ítem.</li>
+                    <li>Si persiste la indisponibilidad en el SIC, el ciclo avanza sin detener la ejecución y conserva los registros en estado <code>PENDIENTE</code> para el siguiente ciclo programado.</li>
+                </ul>
+            </li>
+        </ol>
+
+        <div class="diagram-container">
+            <div class="diagram-title">Arquitectura n8n — Flujo 5: Contingencia de Reenvío SIC</div>
+            <img src="flujo_5_contingencia_sic.png" alt="Diagrama Flujo 5 Contingencia SIC" class="tech-diagram"
+                 onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+            <div class="screenshot-placeholder">
+                <div class="placeholder-header">Espacio Reservado para Diagrama — Archivo: <code>flujo_5_contingencia_sic.png</code></div>
+                <strong>Contenido del diagrama:</strong> Vista del flujo de contingencia en n8n: <em>Cada 10 Minutos &rarr; Leer Token SIC &rarr; Buscar Marcaciones Pendientes &rarr; Loop Over Items &rarr; Reenviar Marca al SIC &rarr; ¿Sincronizó OK? &rarr; Actualizar Sincronizado / ¿Era Duplicada? &rarr; Cerrar Como Duplicada</em>.
+            </div>
+            <div class="img-caption">Figura 5. Flujo de sincronización diferida hacia el SIC conservando la marca temporal original de captura en campo.</div>
+        </div>
+
+        <!-- 5. MODELO DE IMPUTACIÓN DE COSTOS -->
+        <h2>5. Modelo de Distribución Contable de Mensajería (<code>area_cobro</code>)</h2>
+        <p>Con el propósito de soportar la distribución interna de costos asociados al consumo de la API de WhatsApp Business (Meta), cada interacción contabiliza los mensajes salientes en <code>contador_msj</code> y los consolida en <code>ChatBOT-historial</code> bajo cuatro centros de imputación:</p>
+
+        <table class="tech-info-table">
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Clasificación <code>area_cobro</code></th>
+                    <th style="width: 25%;">Unidad Responsable</th>
+                    <th style="width: 55%;">Transacciones Imputadas</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge badge-gris">GENERAL</span></td>
+                    <td>Transversal / Corporativo</td>
+                    <td>Procesos semanales de validación de identidad (<code>LOGIN EXITOSO</code> / <code>NO AUTORIZADO</code>), cancelaciones efectuadas en el menú inicial (<code>G-0</code> a <code>G-2</code>) y cierres por inactividad previos a la selección de un servicio.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-azul">DESPRENDIBLES</span></td>
+                    <td>Nómina / Gestión Humana</td>
+                    <td>Envíos efectivos de comprobantes de nómina en PDF dentro del paso <code>D-1</code>, validaciones de formato o vigencia de periodo, cancelaciones voluntarias y cierres por inactividad en dicho módulo.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-morado">CERTIFICADOS</span></td>
+                    <td>Gestión Humana</td>
+                    <td>Emisión de certificaciones laborales en PDF (<code>GENERADO ACTIVO</code> y <code>GENERADO RETIRADO</code>) incluyendo el despliegue posterior del menú, así como notificaciones por actualización diaria de planta.</td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-verde">MARCACIONES</span></td>
+                    <td>Operaciones</td>
+                    <td>Registros de asistencia sincronizados o en contingencia (<code>INGRESO PROPIO</code>, <code>SALIDA PROPIA</code>, <code>INGRESO/SALIDA TERCERO</code>), controles de acceso a excolaboradores, rechazos por ubicación no válida, distancia superior a 300 m, ausencia de sedes compartidas, registros duplicados, cancelaciones e inactividad en pasos <code>M-2</code> a <code>M-6</code>.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 6. MANUAL PASO A PASO DE USO -->
+        <h2 class="page-break-before">6. Guía Funcional Paso a Paso y Escenarios de Uso</h2>
+        <p>En esta sección se describe la experiencia operativa del usuario final a través de WhatsApp para cada uno de los flujos habilitados:</p>
+
+        <!-- CASO 1 -->
+        <div class="use-case-box">
+            <div class="use-case-title">
+                <span>Escenario 1: Validación Semanal de Identidad y Acceso al Menú Principal</span>
+                <span class="badge badge-gris">Pasos G-0 &rarr; G-2</span>
+            </div>
+            <div class="use-case-grid">
+                <div>
+                    <ol style="margin-bottom: 6px;">
+                        <li>El colaborador inicia la conversación enviando un saludo (ej. <em>"Hola"</em>) a la línea corporativa.</li>
+                        <li>En su primer ingreso de la semana, el asistente presenta la política de tratamiento de datos personales (Ley 1581 de 2012) y solicita digitar el número de documento sin caracteres especiales.</li>
+                        <li>Validada la correspondencia entre el documento y la línea telefónica en Novasoft, el sistema presenta el <strong>Menú Principal interactivo</strong>. <em>(En consultas posteriores durante la misma semana, el saludo inicial conduce directamente al menú).</em></li>
+                    </ol>
+                    <div class="chat-sim">
+                        <span class="dialogue-user">Colaborador: Hola &rarr; 1073249876</span>
+                        <span class="dialogue-bot">Asistente: ¡Hola, CAIPA PULIDO JUAN ESTEBAN! Tu identidad ha sido validada correctamente. ¿Qué trámite deseas realizar? [Desprendible Pago] [Certificado Laboral] [Marcar Asistencia]</span>
+                    </div>
+                </div>
+                <div>
+                    <img src="cap_01_login_menu.png" alt="Captura Login y Menú Principal" class="whatsapp-preview"
+                         onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                    <div class="wa-placeholder">
+                        <strong>Evidencia Visual 1</strong>
+                        Archivo: <code>cap_01_login_menu.png</code><br><br>
+                        Captura de pantalla de la conversación mostrando el mensaje de bienvenida, validación del documento y despliegue de los tres botones del Menú Principal.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CASO 2 -->
+        <div class="use-case-box">
+            <div class="use-case-title">
+                <span>Escenario 2: Consulta y Descarga de Desprendibles de Nómina</span>
+                <span class="badge badge-azul">Paso D-1</span>
+            </div>
+            <div class="use-case-grid">
+                <div>
+                    <ol style="margin-bottom: 6px;">
+                        <li>Desde el Menú Principal, el usuario selecciona el botón <strong>Desprendible Pago</strong>.</li>
+                        <li>El sistema solicita indicar el periodo requerido bajo la estructura <code>Mes-Año</code> presentando un ejemplo dinámico.</li>
+                        <li>Al ingresar un periodo habilitado (ej. <code>11-2026</code>), el asistente genera y entrega en el chat el documento PDF con el detalle consolidado de pagos del mes.</li>
+                        <li>Posteriormente, permite ingresar de inmediato un nuevo periodo adicional o seleccionar el botón <strong>Volver al Menú</strong>.</li>
+                    </ol>
+                    <div class="chat-sim">
+                        <span class="dialogue-user">Colaborador: [Selecciona "Desprendible Pago"] &rarr; 11-2026</span>
+                        <span class="dialogue-bot">Asistente: [Documento PDF: Desprendible_1073249874_11-2026.pdf]<br>¡Desprendible enviado! Escribe otro Mes-Año o selecciona [Volver al Menú].</span>
+                    </div>
+                </div>
+                <div>
+                    <img src="cap_02_desprendible.png" alt="Captura Desprendible PDF" class="whatsapp-preview"
+                         onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                    <div class="wa-placeholder">
+                        <strong>Evidencia Visual 2</strong>
+                        Archivo: <code>cap_02_desprendible.png</code><br><br>
+                        Captura de pantalla mostrando el ingreso del periodo <code>Mes-Año</code>, la recepción del archivo PDF y la opción interactiva para retornar al menú.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CASO 3 -->
+        <div class="use-case-box">
+            <div class="use-case-title">
+                <span>Escenario 3: Expedición Automática de Certificación Laboral (Activo / Retirado)</span>
+                <span class="badge badge-morado">Directo desde G-2</span>
+            </div>
+            <div class="use-case-grid">
+                <div>
+                    <ol style="margin-bottom: 6px;">
+                        <li>En el Menú Principal, el colaborador o excolaborador selecciona <strong>Certificado Laboral</strong>.</li>
+                        <li>De forma automática, el sistema consulta los datos maestros en <code>0_planta_personal</code>, selecciona la plantilla oficial acorde con su estado laboral (Activo o Retirado) y entrega el certificado en formato PDF.</li>
+                        <li>Finalizado el envío del documento, presenta nuevamente el Menú Principal para facilitar gestiones adicionales.</li>
+                    </ol>
+                    <div class="chat-sim">
+                        <span class="dialogue-user">Colaborador: [Selecciona "Certificado Laboral"]</span>
+                        <span class="dialogue-bot">Asistente: [Documento PDF: Certificado_Laboral.pdf]<br>(Seguido automáticamente por el despliegue del Menú Principal).</span>
+                    </div>
+                </div>
+                <div>
+                    <img src="cap_03_certificado.png" alt="Captura Certificado Laboral" class="whatsapp-preview"
+                         onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                    <div class="wa-placeholder">
+                        <strong>Evidencia Visual 3</strong>
+                        Archivo: <code>cap_03_certificado.png</code><br><br>
+                        Captura de pantalla evidenciando la selección de <em>"Certificado Laboral"</em>, la entrega inmediata del PDF y el retorno automático al menú.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CASO 4 -->
+        <div class="use-case-box">
+            <div class="use-case-title">
+                <span>Escenario 4: Control de Restricción a Excolaboradores en Módulo de Asistencia</span>
+                <span class="badge badge-ambar">Control de Acceso</span>
+            </div>
+            <div class="use-case-grid">
+                <div>
+                    <p style="margin-top:0;">Cuando un usuario cuyo estado en nómina corresponde a <code>RETIRADO</code> selecciona el botón <strong>Marcar Asistencia</strong>:</p>
+                    <ul style="margin-bottom: 6px;">
+                        <li>El flujo detiene el ingreso al módulo operativo sin efectuar llamados al SIC.</li>
+                        <li>Informa al usuario que su perfil cuenta exclusivamente con acceso a Desprendibles de Pago y Certificaciones Laborales, conservando la sesión en <code>G-2</code> para que seleccione una opción habilitada.</li>
+                    </ul>
+                    <div class="chat-sim">
+                        <span class="dialogue-user">Excolaborador: [Selecciona "Marcar Asistencia"]</span>
+                        <span class="dialogue-bot">Asistente: Como excolaborador de la compañía, únicamente tienes habilitadas las opciones de Desprendible Pago y Certificado Laboral.</span>
+                    </div>
+                </div>
+                <div>
+                    <img src="cap_04_bloqueo_retirado.png" alt="Captura Restricción Retirado" class="whatsapp-preview"
+                         onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                    <div class="wa-placeholder">
+                        <strong>Evidencia Visual 4</strong>
+                        Archivo: <code>cap_04_bloqueo_retirado.png</code><br><br>
+                        Captura de pantalla mostrando el mensaje informativo de restricción al intentar acceder a marcaciones con un perfil en estado retirado.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CASO 5 -->
+        <div class="use-case-box">
+            <div class="use-case-title">
+                <span>Escenario 5: Registro de Asistencia Propia con Validación GPS (&le; 300 m)</span>
+                <span class="badge badge-verde">Pasos M-2 &rarr; M-4</span>
+            </div>
+            <div class="use-case-grid">
+                <div>
+                    <ol style="margin-bottom: 6px;">
+                        <li>El colaborador activo selecciona <strong>Marcar Asistencia</strong> (en perfil Administrativo elige previamente <strong>Para mí</strong>).</li>
+                        <li>Indica el tipo de registro pulsando <strong>Ingreso</strong> o <strong>Salida</strong>.</li>
+                        <li>Adjunta su posición satelital desde el menú de WhatsApp: ícono de adjuntar &rarr; <strong>Ubicación</strong> &rarr; <strong>Enviar mi ubicación actual</strong>.</li>
+                        <li>Verificada la autenticidad del GPS y el cumplimiento del radio &le; 300 m, el sistema registra la asistencia en el SIC y confirma la sede junto con la distancia calculada.</li>
+                    </ol>
+                    <div class="chat-sim">
+                        <span class="dialogue-user">Colaborador: [Selecciona "Ingreso"] &rarr; [Adjunta Ubicación Actual GPS]</span>
+                        <span class="dialogue-bot">Asistente: ¡Registro exitoso en SIC! La marcación ha sido guardada correctamente en la sede SEDE PRINCIPAL (a 42 metros del punto).</span>
+                    </div>
+                </div>
+                <div>
+                    <img src="cap_05_marcacion_propia.png" alt="Captura Marcación Propia Exitosa" class="whatsapp-preview"
+                         onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                    <div class="wa-placeholder">
+                        <strong>Evidencia Visual 5</strong>
+                        Archivo: <code>cap_05_marcacion_propia.png</code><br><br>
+                        Captura de pantalla con el envío de ubicación GPS actual (sin metadatos de comercio) y el mensaje de confirmación sincronizada en el SIC.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CASO 6 -->
+        <div class="use-case-box">
+            <div class="use-case-title">
+                <span>Escenario 6: Registro de Asistencia a Colaborador por Perfil Administrativo</span>
+                <span class="badge badge-verde">Pasos M-3 &rarr; M-5 &rarr; M-6 &rarr; M-4</span>
+            </div>
+            <div class="use-case-grid">
+                <div>
+                    <ol style="margin-bottom: 6px;">
+                        <li>El funcionario con rol <code>ADMINISTRATIVO</code> selecciona <strong>Marcar Asistencia</strong> y pulsa <strong>Para un colaborador</strong>.</li>
+                        <li>Ingresa el número de documento del trabajador operativo a su cargo.</li>
+                        <li>El sistema valida que el colaborador se encuentre activo en Novasoft y que <strong>ambos compartan al menos un frente asignado en el SIC</strong>.</li>
+                        <li>El supervisor selecciona <strong>Ingreso</strong> o <strong>Salida</strong> y remite su ubicación GPS actual encontrándose físicamente dentro del perímetro de 300 m de la sede compartida.</li>
+                    </ol>
+                    <div class="chat-sim">
+                        <span class="dialogue-user">Administrativo: [Para un colaborador] &rarr; CC Colaborador &rarr; [Ingreso] &rarr; [GPS]</span>
+                        <span class="dialogue-bot">Asistente: Identidad de [COLABORADOR] validada correctamente... &rarr; ¡Registro exitoso en SIC!</span>
+                    </div>
+                </div>
+                <div>
+                    <img src="cap_06_marcacion_tercero.png" alt="Captura Marcación a Tercero" class="whatsapp-preview"
+                         onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                    <div class="wa-placeholder">
+                        <strong>Evidencia Visual 6</strong>
+                        Archivo: <code>cap_06_marcacion_tercero.png</code><br><br>
+                        Captura de pantalla desde un perfil Administrativo mostrando la opción <em>"Para un colaborador"</em>, validación del tercero y confirmación del registro.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CASO 7 -->
+        <div class="use-case-box">
+            <div class="use-case-title">
+                <span>Escenario 7: Controles de Rechazo — Ubicación Manual, Distancia (&gt;300m) y Duplicidad</span>
+                <span class="badge badge-rojo">Validaciones M-4</span>
+            </div>
+            <div class="use-case-grid">
+                <div>
+                    <ul style="margin-bottom: 6px;">
+                        <li><strong>Selección Manual en Mapa (Antifraude):</strong> Si el usuario utiliza el buscador de direcciones de WhatsApp en lugar del GPS actual, la transacción es rechazada, se documenta en <code>ChatBOT-marcaciones</code> como <code>FRAUDE / RECHAZADO</code> y se finaliza la sesión.</li>
+                        <li><strong>Ubicación Fuera de Perímetro (&gt;300 m):</strong> El asistente informa el nombre del frente asignado más próximo y la distancia exacta en metros, indicando que debe acercarse a la sede.</li>
+                        <li><strong>Control de Duplicidad:</strong> Ante intentos consecutivos del mismo tipo de marcación en pocos minutos, el sistema notifica la duplicidad detectada por el SIC y clasifica el intento como <code>DUPLICADA</code>.</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="cap_07_alertas_marcacion.png" alt="Captura Controles de Rechazo" class="whatsapp-preview"
+                         onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                    <div class="wa-placeholder">
+                        <strong>Evidencia Visual 7</strong>
+                        Archivo: <code>cap_07_alertas_marcacion.png</code><br><br>
+                        Captura de pantalla ilustrando el mensaje de rechazo ante una ubicación seleccionada manualmente en el mapa o fuera del radio de 300 metros.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CASO 8 -->
+        <div class="use-case-box">
+            <div class="use-case-title">
+                <span>Escenario 8: Cancelación Voluntaria ("cancelar") y Cierre por Inactividad</span>
+                <span class="badge badge-gris">Gestión de Sesión</span>
+            </div>
+            <div class="use-case-grid">
+                <div>
+                    <ul style="margin-bottom: 6px;">
+                        <li><strong>Comando "cancelar":</strong> El envío de la palabra <code>cancelar</code> en cualquier etapa anula de inmediato la operación en curso, registra el consumo en el historial y restablece el flujo a su estado inicial conservando el registro semanal.</li>
+                        <li><strong>Vencimiento por Inactividad (5 Minutos):</strong> Si transcurren más de 5 minutos sin respuesta por parte del usuario en un paso abierto, el sistema cierra preventivamente la solicitud y remite la notificación correspondiente.</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="cap_08_cancelar_inactividad.png" alt="Captura Cancelar e Inactividad" class="whatsapp-preview"
+                         onload="this.style.display='block'; this.nextElementSibling.style.display='none';">
+                    <div class="wa-placeholder">
+                        <strong>Evidencia Visual 8</strong>
+                        Archivo: <code>cap_08_cancelar_inactividad.png</code><br><br>
+                        Captura de pantalla mostrando la confirmación tras ingresar la palabra <em>"cancelar"</em> y la notificación automática de cierre por inactividad.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. BUENAS PRÁCTICAS Y MITIGACIÓN DE RIESGOS -->
+        <h2>7. Buenas Prácticas Operativas y Mitigación de Riesgos</h2>
+        <p>La arquitectura de producción incorpora lineamientos de ingeniería orientados a garantizar alta disponibilidad, integridad referencial y soporte probatorio frente a procesos de auditoría interna:</p>
+
+        <div class="security-box">
+            <strong>Lineamientos de Continuidad Operativa e Integridad de Datos:</strong>
+            <ul style="margin-bottom: 0;">
+                <li><strong>Esquema de Reintentos Automáticos (Retry on Fail):</strong> Los nodos de integración hacia Supabase, WhatsApp Cloud API y SIC incorporan políticas de reintento automático con intervalos controlados (3 a 5 segundos) para mitigar fluctuaciones transitorias de red sin impactar la experiencia del colaborador.</li>
+                <li><strong>Estandarización Horaria (<code>America/Bogota</code>):</strong> La totalidad de las validaciones de fechas, periodos de nómina y registros de asistencia operan explícitamente bajo el huso horario oficial de Colombia, independizando la lógica de negocio de la configuración regional de la infraestructura de servidores.</li>
+                <li><strong>Persistencia Previa a la Sincronización Externa:</strong> El almacenamiento inmediato de cada marcación válida bajo estado <code>PENDIENTE</code> en Supabase antes de su envío al SIC asegura que ninguna novedad de asistencia se pierda ante eventuales mantenimientos del sistema destino.</li>
+            </ul>
+        </div>
+
+        <div class="alert-box">
+            <strong>Consideración de Auditoría — Alcance Técnico frente a Aplicaciones Externas de Suplantación Satelital (Fake GPS / Mock Locations):</strong><br><br>
+            El control de validación implementado en el paso <code>M-4</code> neutraliza de manera efectiva cualquier intento de selección manual de ubicaciones desde la interfaz de WhatsApp (búsqueda de direcciones comerciales, desplazamiento manual del marcador en el mapa o reenvío de ubicaciones almacenadas, dado que la API de Meta incorpora metadatos descriptivos que son detectados y bloqueados por el flujo).<br><br>
+            Sin embargo, dentro de la gestión integral de riesgos operativos, las áreas de Operaciones y Gestión Humana deben considerar que si un usuario manipula la configuración avanzada del sistema operativo Android (habilitando <em>Opciones de Desarrollador</em> e instalando software de terceros para simulación de coordenadas satelitales, denominado técnicamente <strong>Mock Location / Fake GPS</strong>), el dispositivo móvil entrega a WhatsApp coordenadas simuladas desprovistas de metadatos de búsqueda, indistinguibles en origen de una lectura GPS estándar.<br><br>
+            <strong>Controles Forenses de Mitigación en Base de Datos:</strong> Para respaldar las labores de control y verificación disciplinaria frente a este escenario externo a la plataforma de mensajería, la tabla <code>ChatBOT-marcaciones</code> conserva el registro inalterable de latitud y longitud con precisión decimal completa, la distancia exacta en metros respecto al frente (facilitando la detección analítica de patrones anómalos, tales como marcaciones recurrentes con distancia idéntica de <em>0 metros</em> o coordenadas decimales invariables en distintos días), la línea telefónica remitente y el documento del funcionario que originó el registro.
+        </div>
+
+        <!-- BOTÓN DE EXPORTACIÓN A PDF -->
+        <div class="pdf-section">
+            <button onclick="window.print()" class="btn-pdf">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+                Imprimir Documento / Guardar PDF (Tamaño Carta)
+            </button>
+        </div>
+
+        <div class="doc-footer">
+            <span>Casalimpia S.A. — Documentación Técnica Corporativa (Portal de Autogestión WhatsApp)</span>
+            <span>Documento de Uso Interno | JCEP</span>
+        </div>
+
+    </div>
+
+</body>
+</html>
